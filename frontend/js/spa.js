@@ -259,36 +259,8 @@
     const toggle = document.getElementById('sidebarToggle');
     const profileButton = document.getElementById('advisorInfoButton');
     const profilePanel = document.getElementById('advisorInfoPanel');
-    const themeToggleButton = document.getElementById('themeToggleBtn');
-    const themeToggleIcon = document.getElementById('themeToggleIcon');
-    const themeToggleLabel = document.getElementById('themeToggleLabel');
     const footerYear = document.getElementById('footerYear');
-
-    const applyTheme = (theme, persist = false) => {
-      const normalizedTheme = theme === 'dark' ? 'dark' : 'light';
-      const isDark = normalizedTheme === 'dark';
-      document.documentElement.dataset.theme = normalizedTheme;
-      if (themeToggleButton) {
-        themeToggleButton.setAttribute('aria-pressed', String(isDark));
-        themeToggleButton.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
-        themeToggleButton.title = `Switch to ${isDark ? 'light' : 'dark'} mode`;
-      }
-      if (themeToggleIcon) themeToggleIcon.textContent = isDark ? '☀️' : '🌙';
-      if (themeToggleLabel) themeToggleLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
-      if (persist) {
-        try { localStorage.setItem('finwell.theme', normalizedTheme); } catch { /* Theme remains active until this page closes. */ }
-      }
-    };
-
-    let savedTheme = 'light';
-    try { savedTheme = localStorage.getItem('finwell.theme') === 'dark' ? 'dark' : 'light'; } catch { /* Use the light default. */ }
-    applyTheme(savedTheme);
-    if (themeToggleButton) {
-      themeToggleButton.addEventListener('click', () => {
-        const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        applyTheme(nextTheme, true);
-      });
-    }
+    document.documentElement.dataset.theme = 'light';
 
     if (footerYear) footerYear.textContent = String(new Date().getFullYear());
     if (layout && toggle) {

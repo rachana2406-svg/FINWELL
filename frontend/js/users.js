@@ -77,7 +77,7 @@ async function loadUsers() {
     td.colSpan = 8;
     td.className = 'text-center text-muted';
     td.style.padding = '24px';
-    td.textContent = `⚠️ ${data?.error || 'Failed to load users'}`;
+    td.textContent = data?.error || 'Failed to load users';
     tr.appendChild(td);
     tbody.replaceChildren(tr);
     return;
@@ -98,7 +98,6 @@ function renderUsers(users) {
     td.className = 'text-center';
     td.style.padding = '32px';
     const empty = el('div', 'empty-state');
-    empty.appendChild(el('div', 'empty-icon', '👥'));
     empty.appendChild(el('h3', '', 'No employees found'));
     td.appendChild(empty);
     tr.appendChild(td);
@@ -140,14 +139,14 @@ function renderUsers(users) {
     const btnGroup = document.createElement('div');
     btnGroup.style.cssText = 'display:flex;gap:5px;';
 
-    const editBtn = el('button', 'btn btn-sm btn-navy', '✏️');
+    const editBtn = el('button', 'btn btn-sm btn-navy', 'Edit');
     editBtn.type = 'button';
     editBtn.title = 'Edit';
     editBtn.addEventListener('click', () => openEditUserModal(u.id));
     btnGroup.appendChild(editBtn);
 
     if (u.id !== selfId) {
-      const toggleBtn = el('button', `btn btn-sm ${u.is_active ? 'btn-danger' : 'btn-secondary'}`, u.is_active ? '🔒' : '🔓');
+      const toggleBtn = el('button', `btn btn-sm ${u.is_active ? 'btn-danger' : 'btn-secondary'}`, u.is_active ? 'Deactivate' : 'Activate');
       toggleBtn.type = 'button';
       toggleBtn.title = u.is_active ? 'Deactivate' : 'Activate';
       toggleBtn.addEventListener('click', () => confirmToggle(u.id, u.full_name || u.username, u.is_active));
@@ -220,15 +219,15 @@ async function saveUser() {
     res = await apiFetchAdmin(`/users/${editId}`, { method: 'PUT', body: JSON.stringify(payload) });
   } else {
     payload.username = document.getElementById('u_username').value.trim();
-    if (!payload.password) { showUserAlert(alertEl, 'Password is required for new employees'); btn.disabled = false; btn.textContent = '💾 Save Employee'; return; }
+    if (!payload.password) { showUserAlert(alertEl, 'Password is required for new employees'); btn.disabled = false; btn.textContent = 'Save Employee'; return; }
     res = await apiFetchAdmin('/users', { method: 'POST', body: JSON.stringify(payload) });
   }
 
-  btn.disabled = false; btn.textContent = '💾 Save Employee';
+  btn.disabled = false; btn.textContent = 'Save Employee';
   if (res?.error) { showUserAlert(alertEl, res.error); return; }
 
   closeUserModal();
-  showToast(isEdit ? 'Employee updated ✓' : 'Employee created ✓', 'success');
+  showToast(isEdit ? 'Employee updated' : 'Employee created', 'success');
   loadUsers();
 }
 
@@ -243,7 +242,7 @@ function confirmToggle(id, name, isActive) {
   const msgEl = document.getElementById('userConfirmMsg') || document.getElementById('confirmMsg');
   const okEl = document.getElementById('userConfirmOk') || document.getElementById('confirmOk');
   const overlayEl = document.getElementById('userConfirmOverlay') || document.getElementById('confirmOverlay');
-  if (titleEl) titleEl.textContent = isActive ? '🔒 Deactivate User?' : '🔓 Activate User?';
+  if (titleEl) titleEl.textContent = isActive ? 'Deactivate User?' : 'Activate User?';
   if (msgEl) msgEl.textContent = `${isActive ? 'Deactivate' : 'Activate'} account for "${name}"?`;
   if (okEl) {
     okEl.className = isActive ? 'btn btn-danger' : 'btn btn-navy';
@@ -255,7 +254,7 @@ function confirmToggle(id, name, isActive) {
 async function doToggle(id) {
   const res = await apiFetchAdmin(`/users/${id}`, { method: 'DELETE' });
   if (res?.error) { showToast('Failed: ' + res.error, 'error'); return; }
-  showToast(`User ${res.is_active ? 'activated' : 'deactivated'} ✓`, 'success');
+  showToast(`User ${res.is_active ? 'activated' : 'deactivated'}`, 'success');
   pendingToggleId = null;
   loadUsers();
 }

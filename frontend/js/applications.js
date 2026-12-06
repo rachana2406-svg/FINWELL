@@ -131,7 +131,7 @@ async function loadApplications() {
     td.colSpan = 9;
     td.className = 'text-center text-muted';
     td.style.padding = '24px';
-    td.textContent = `⚠️ ${data?.error || 'Failed to load'}`;
+    td.textContent = data?.error || 'Failed to load';
     tr.appendChild(td);
     tbody.replaceChildren(tr);
     document.getElementById('paginationInfo').textContent = 'Error loading results';
@@ -158,7 +158,6 @@ async function loadApplications() {
     td.className = 'text-center';
     td.style.padding = '32px';
     const empty = el('div', 'empty-state');
-    empty.appendChild(el('div', 'empty-icon', '📋'));
     empty.appendChild(el('h3', '', 'No applications found'));
     empty.appendChild(el('p', 'text-muted text-sm', 'Try adjusting your filters or add a new application'));
     td.appendChild(empty);
@@ -207,28 +206,32 @@ async function loadApplications() {
 
     const tdActions = document.createElement('td');
     const btnGroup = document.createElement('div');
-    btnGroup.style.cssText = 'display:flex;gap:5px;';
+    btnGroup.className = 'application-actions';
 
-    const viewBtn = el('button', 'btn btn-sm btn-outline', '👁');
+    const viewBtn = el('button', 'btn btn-sm btn-outline', 'View');
     viewBtn.type = 'button';
-    viewBtn.title = 'View Predictions';
+    viewBtn.title = 'View application and prediction history';
+    viewBtn.setAttribute('aria-label', `View application ${a.customer_ref}`);
     viewBtn.addEventListener('click', () => viewApp(a.id));
     btnGroup.appendChild(viewBtn);
 
     if (canEdit) {
-      const editBtn = el('button', 'btn btn-sm btn-navy', '✏️');
+      const editBtn = el('button', 'btn btn-sm btn-navy', 'Edit');
       editBtn.type = 'button';
       editBtn.title = 'Edit';
+      editBtn.setAttribute('aria-label', `Edit application ${a.customer_ref}`);
       editBtn.addEventListener('click', () => openEditModal(a.id));
 
-      const delBtn = el('button', 'btn btn-sm btn-danger', '🗑');
+      const delBtn = el('button', 'btn btn-sm btn-danger', 'Archive');
       delBtn.type = 'button';
-      delBtn.title = 'Delete';
+      delBtn.title = 'Archive application';
+      delBtn.setAttribute('aria-label', `Archive application ${a.customer_ref}`);
       delBtn.addEventListener('click', () => confirmDelete(a.id, a.customer_ref));
 
-      const predBtn = el('button', 'btn btn-sm btn-primary', '🔮');
+      const predBtn = el('button', 'btn btn-sm btn-primary', 'Assess');
       predBtn.type = 'button';
-      predBtn.title = 'Run Prediction';
+      predBtn.title = 'Run risk assessment';
+      predBtn.setAttribute('aria-label', `Run risk assessment for ${a.customer_ref}`);
       predBtn.addEventListener('click', () => predictForApp(a.id));
 
       btnGroup.append(editBtn, delBtn, predBtn);
@@ -374,7 +377,7 @@ async function saveApp() {
   if ([daysBirth, daysEmployed, daysIdPublished].some(value => Number.isNaN(value))) {
     showAlert(alertEl, 'Enter ages and elapsed years as non-negative numbers. Age must be greater than zero.');
     btn.disabled = false;
-    btn.textContent = '💾 Save Application';
+    btn.textContent = 'Save Application';
     return;
   }
 
@@ -396,15 +399,15 @@ async function saveApp() {
 
   if (!isEdit) {
     const ref = String(document.getElementById('f_customer_ref').value ?? '').trim();
-    if (!ref) { showAlert(alertEl, 'Customer reference is required'); btn.disabled = false; btn.textContent = '💾 Save Application'; return; }
-    if (ref.length > 50) { showAlert(alertEl, 'Customer reference cannot exceed 50 characters'); btn.disabled = false; btn.textContent = '💾 Save Application'; return; }
+    if (!ref) { showAlert(alertEl, 'Customer reference is required'); btn.disabled = false; btn.textContent = 'Save Application'; return; }
+    if (ref.length > 50) { showAlert(alertEl, 'Customer reference cannot exceed 50 characters'); btn.disabled = false; btn.textContent = 'Save Application'; return; }
     payload.customer_ref = ref;
   } else if (originalEditStatus !== null && payload.status !== originalEditStatus) {
     const reason = getStr('f_status_reason');
     if (!reason) {
       showAlert(alertEl, 'Please select a reason code for changing the application status.');
       btn.disabled = false;
-      btn.textContent = '💾 Save Application';
+      btn.textContent = 'Save Application';
       return;
     }
     payload.status_reason = reason;
@@ -415,12 +418,12 @@ async function saveApp() {
     : await apiFetch(`/applications`,           { method: 'POST', body: JSON.stringify(payload) });
 
   btn.disabled = false;
-  btn.textContent = '💾 Save Application';
+  btn.textContent = 'Save Application';
 
   if (res?.error) { showAlert(alertEl, res.error); return; }
 
   closeModal();
-  showToast(isEdit ? 'Application updated ✓' : 'Application created ✓', 'success');
+  showToast(isEdit ? 'Application updated' : 'Application created', 'success');
   loadApplications();
 }
 
@@ -434,14 +437,14 @@ function confirmDelete(id, ref) {
   pendingDeleteId = id;
   const msgEl = document.getElementById('appConfirmMsg') || document.getElementById('confirmMsg');
   const overlayEl = document.getElementById('appConfirmOverlay') || document.getElementById('confirmOverlay');
-  if (msgEl) msgEl.textContent = `Delete application "${ref}"? This is a soft delete — the record will be archived.`;
+  if (msgEl) msgEl.textContent = `Archive application "${ref}"? It will be removed from the active list and retained as an archived record.`;
   if (overlayEl) overlayEl.classList.add('open');
 }
 
 async function doDelete(id) {
   const res = await apiFetch(`/applications/${id}`, { method: 'DELETE' });
-  if (res?.error) { showToast('Delete failed: ' + res.error, 'error'); return; }
-  showToast('Application deleted', 'success');
+  if (res?.error) { showToast('Archive failed: ' + res.error, 'error'); return; }
+  showToast('Application archived', 'success');
   pendingDeleteId = null;
   loadApplications();
 }

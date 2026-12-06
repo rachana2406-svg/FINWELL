@@ -81,7 +81,6 @@ async function loadKPIs() {
     review:   'Under Review',
   };
   const colors   = { pending: EARTH.terra, approved: EARTH.sage, rejected: EARTH.red, review: EARTH.dusty };
-  const icons    = { pending: '⏳', approved: '✅', rejected: '❌', review: '🔍' };
   const sbContainer = document.getElementById('statusBreakdown');
   const sbRows = statuses.map(s => {
     const row = document.createElement('div');
@@ -89,12 +88,13 @@ async function loadKPIs() {
 
     const left = document.createElement('div');
     left.style.cssText = 'display:flex;align-items:center;gap:10px;';
-    const iconSpan = document.createElement('span');
-    iconSpan.textContent = icons[s];
+    const marker = document.createElement('span');
+    marker.className = `status-marker status-${s}`;
+    marker.setAttribute('aria-hidden', 'true');
     const labelSpan = document.createElement('span');
     labelSpan.style.cssText = 'font-weight:600;font-size:0.85rem;';
     labelSpan.textContent = statusLabels[s] || s;
-    left.append(iconSpan, labelSpan);
+    left.append(marker, labelSpan);
 
     const right = document.createElement('div');
     right.style.cssText = 'display:flex;align-items:center;gap:10px;';
@@ -143,7 +143,6 @@ function renderMonthlyEmpty(message) {
   document.getElementById('monthlyChartLegend').replaceChildren();
   const container = document.getElementById('monthlyChartContainer');
   const empty = el('div', 'empty-state');
-  empty.appendChild(el('div', 'empty-icon', '📭'));
   empty.appendChild(el('h3', '', 'No Logged Predictions'));
   empty.appendChild(el('p', '', message));
   container.replaceChildren(empty);
@@ -389,7 +388,6 @@ async function loadRecentPredictions() {
   }
   if (!data.length) {
     const empty = el('div', 'empty-state');
-    empty.appendChild(el('div', 'empty-icon', '🔮'));
     empty.appendChild(el('p', '', 'No predictions logged yet'));
     container.replaceChildren(empty);
     return;
@@ -401,8 +399,8 @@ async function loadRecentPredictions() {
 
     const left = document.createElement('div');
     left.style.cssText = 'display:flex;align-items:center;gap:10px;';
-    const dot = el('span', '', isRisk ? '⚠️' : '✅');
-    dot.style.fontSize = '1.1rem';
+    const dot = el('span', `status-marker ${isRisk ? 'status-review' : 'status-approved'}`, '');
+    dot.setAttribute('aria-hidden', 'true');
 
     const textWrap = document.createElement('div');
     const title = el('div', '', p.result_text || (isRisk ? 'Flagged for review' : 'Below review threshold'));

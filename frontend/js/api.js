@@ -131,14 +131,9 @@ function el(tag, className, text) {
 function showToast(message, type = 'info', duration = 3500) {
   const container = document.getElementById('toastContainer');
   if (!container) return;
-  const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
   const toast = document.createElement('div');
   toast.className = `toast ${type}`;
-
-  const iconSpan = document.createElement('span');
-  iconSpan.textContent = icons[type] || 'ℹ️';
-  toast.appendChild(iconSpan);
-  toast.appendChild(document.createTextNode(' ' + String(message)));
+  toast.appendChild(document.createTextNode(String(message)));
 
   container.appendChild(toast);
   setTimeout(() => {

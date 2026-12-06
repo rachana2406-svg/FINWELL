@@ -274,12 +274,11 @@ if (typeof window !== 'undefined' && typeof window.addEventListener === 'functio
   });
 }
 
-function renderEmptyBox(containerId, iconText, msgText) {
+function renderEmptyBox(containerId, _iconText, msgText) {
   _chartRenderers.delete(containerId);
   const container = document.getElementById(containerId);
   if (!container) return;
   const wrap = el('div', 'empty-state');
-  wrap.appendChild(el('div', 'empty-icon', iconText));
   wrap.appendChild(el('p', '', msgText));
   container.replaceChildren(wrap);
 }
@@ -311,10 +310,10 @@ function renderPortfolioStatusBreakdown(data) {
   const sb = data.status_breakdown || {};
   const totalApps = Number(data.total_applications || 0);
   const items = [
-    { key: 'pending',  label: 'Pending Review',       note: 'Awaiting advisor screening',                icon: '⏳', color: '#977A4E' },
-    { key: 'review',   label: 'Under Review',         note: 'In active manual review',                 icon: '🔍', color: 'var(--chart-accent)' },
-    { key: 'approved', label: 'Approved (Workflow)',  note: 'Workflow status; not verified repayment', icon: '✅', color: '#58816B' },
-    { key: 'rejected', label: 'Rejected (Workflow)',  note: 'Workflow status; not verified repayment', icon: '❌', color: '#A95D5B' },
+    { key: 'pending',  label: 'Pending Review',       note: 'Awaiting advisor screening',                color: '#977A4E' },
+    { key: 'review',   label: 'Under Review',         note: 'In active manual review',                 color: 'var(--chart-accent)' },
+    { key: 'approved', label: 'Approved (Workflow)',  note: 'Workflow status; not verified repayment', color: '#58816B' },
+    { key: 'rejected', label: 'Rejected (Workflow)',  note: 'Workflow status; not verified repayment', color: '#A95D5B' },
   ];
 
   const rows = items.map(st => {
@@ -326,8 +325,10 @@ function renderPortfolioStatusBreakdown(data) {
 
     const left = document.createElement('div');
     left.style.cssText = 'display:flex;align-items:center;gap:10px;min-width:0;';
-    const iconSpan = document.createElement('span');
-    iconSpan.textContent = st.icon;
+    const marker = document.createElement('span');
+    marker.className = 'status-marker';
+    marker.style.backgroundColor = st.color;
+    marker.setAttribute('aria-hidden', 'true');
     const textWrap = document.createElement('div');
     const lbl = document.createElement('div');
     lbl.style.cssText = 'font-weight:600;font-size:0.86rem;color:var(--text);';
@@ -336,7 +337,7 @@ function renderPortfolioStatusBreakdown(data) {
     sub.style.cssText = 'font-size:0.74rem;color:#687083;';
     sub.textContent = st.note;
     textWrap.append(lbl, sub);
-    left.append(iconSpan, textWrap);
+    left.append(marker, textWrap);
 
     const right = document.createElement('div');
     right.style.cssText = 'display:flex;align-items:center;gap:10px;flex-shrink:0;';
@@ -388,7 +389,7 @@ async function loadAnalyticsMonthly() {
   if (!res || res.error || !res.has_data || !Array.isArray(res.monthly) || !res.monthly.length) {
     const leg = document.getElementById('aMonthlyLegend');
     if (leg) leg.replaceChildren();
-    renderEmptyBox('aMonthlyChartContainer', '📅', 'No logged predictions yet. Run a prediction to view live monthly activity.');
+    renderEmptyBox('aMonthlyChartContainer', '', 'No logged predictions yet. Run a prediction to view live monthly activity.');
     return;
   }
   renderAnalyticsMonthlyChart(res.monthly);
@@ -526,7 +527,7 @@ function renderAnalyticsMonthlyChart(months) {
 async function loadThresholdCurves() {
   const res = await apiFetch('/analytics/threshold-curves');
   if (!res || res.error || !Array.isArray(res.models) || !res.models.length) {
-    renderEmptyBox('thresholdChartContainer', '📉', 'No offline threshold curve data available');
+    renderEmptyBox('thresholdChartContainer', '', 'No offline threshold curve data available');
     return;
   }
 
@@ -595,7 +596,7 @@ function renderThresholdViewInto({
   const activeModels = showAll ? models : [models[parseInt(selection, 10)]].filter(Boolean);
   const validModels = activeModels.filter(m => m && Array.isArray(m.points) && m.points.length);
   if (!validModels.length) {
-    renderEmptyBox(containerId, '📉', 'Threshold–cost curve unavailable');
+    renderEmptyBox(containerId, '', 'Threshold–cost curve unavailable');
     if (summaryBox) summaryBox.textContent = 'Threshold–cost summary unavailable.';
     return;
   }
@@ -882,7 +883,7 @@ function renderThresholdMinTable(models) {
 async function loadCostScenarios() {
   const res = await apiFetch('/analytics/cost-scenarios');
   if (!res || res.error || !Array.isArray(res.results) || !res.results.length) {
-    renderEmptyBox('scenarioChartContainer', '📊', 'No offline scenario data available');
+    renderEmptyBox('scenarioChartContainer', '', 'No offline scenario data available');
     return;
   }
 
@@ -1124,7 +1125,7 @@ function renderScenarioTable(scenarios, models, results) {
 async function loadPrecisionRecall() {
   const res = await apiFetch('/analytics/precision-recall');
   if (!res || res.error || !Array.isArray(res.models) || !res.models.length) {
-    renderEmptyBox('prChartContainer', '🎯', 'No offline precision–recall data available');
+    renderEmptyBox('prChartContainer', '', 'No offline precision–recall data available');
     return;
   }
 
@@ -1181,7 +1182,7 @@ function renderPrecisionRecallViewInto({
   const activeModels = showAll ? models : [models[parseInt(selection, 10)]].filter(Boolean);
   const validModels = activeModels.filter(m => m && Array.isArray(m.points) && m.points.length);
   if (!validModels.length) {
-    renderEmptyBox(containerId, '🎯', 'Precision–recall curve unavailable');
+    renderEmptyBox(containerId, '', 'Precision–recall curve unavailable');
     if (summaryBox) summaryBox.textContent = 'Precision–recall curve summary unavailable.';
     return [];
   }
@@ -1470,8 +1471,8 @@ function renderDecisionSummaryForSelection(res, selectedIdx = 0) {
 async function loadClassifierComparison() {
   const res = await apiFetch('/analytics/classifier-comparison');
   if (!res || res.error || !Array.isArray(res.summary) || !res.summary.length) {
-    renderEmptyBox('ccPrChartContainer', '🎯', 'Offline classifier comparison precision–recall curves unavailable');
-    renderEmptyBox('ccCostChartContainer', '📉', 'Offline classifier comparison threshold–cost curves unavailable');
+    renderEmptyBox('ccPrChartContainer', '', 'Offline classifier comparison precision–recall curves unavailable');
+    renderEmptyBox('ccCostChartContainer', '', 'Offline classifier comparison threshold–cost curves unavailable');
     const summaryTbody = document.getElementById('ccSummaryTable');
     if (summaryTbody) {
       const tr = document.createElement('tr');

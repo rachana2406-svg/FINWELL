@@ -5,13 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>FINWELL — Credit Risk Workspace</title>
   <script>
-    try {
-      document.documentElement.dataset.theme = localStorage.getItem('finwell.theme') === 'dark' ? 'dark' : 'light';
-    } catch {
-      document.documentElement.dataset.theme = 'light';
-    }
+    document.documentElement.dataset.theme = 'light';
   </script>
-  <link rel="stylesheet" href="css/style.css?v=single-advisor-1"/>
+  <link rel="stylesheet" href="css/style.css?v=light-ui-2"/>
 </head>
 <body>
 <div class="app-layout" id="appLayout">
@@ -31,12 +27,12 @@
     </div>
     <nav class="sidebar-nav" aria-label="Workspace navigation">
       <div class="nav-section-label">Workspace</div>
-      <a href="#/dashboard" class="nav-link active" data-route="dashboard" title="Home" aria-label="Home"><span class="nav-icon" aria-hidden="true">⌂</span> <span>Home</span></a>
-      <a href="#/applications" class="nav-link" data-route="applications" title="Applications" aria-label="Applications"><span class="nav-icon" aria-hidden="true">📋</span> <span>Applications</span></a>
-      <a href="#/predict" class="nav-link" data-route="predict" title="New Prediction" aria-label="New Prediction"><span class="nav-icon" aria-hidden="true">◉</span> <span>New Prediction</span></a>
-      <a href="#/analytics" class="nav-link" data-route="analytics" title="Analytics" aria-label="Analytics"><span class="nav-icon" aria-hidden="true">📈</span> <span>Analytics</span></a>
+      <a href="#/dashboard" class="nav-link active" data-route="dashboard" title="Home" aria-label="Home"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+      <a href="#/applications" class="nav-link" data-route="applications" title="Applications" aria-label="Applications"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Applications</span></a>
+      <a href="#/predict" class="nav-link" data-route="predict" title="New Prediction" aria-label="New Prediction"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="3"/><path d="m16 16 5 5"/></svg><span>New Prediction</span></a>
+      <a href="#/analytics" class="nav-link" data-route="analytics" title="Analytics" aria-label="Analytics"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17M8 15l4-4 3 2 5-6"/></svg><span>Analytics</span></a>
       <div class="nav-section-label">Information</div>
-      <a href="#/about" class="nav-link" data-route="about" title="About FINWELL" aria-label="About FINWELL"><span class="nav-icon" aria-hidden="true">ⓘ</span> <span>About FINWELL</span></a>
+      <a href="#/about" class="nav-link" data-route="about" title="About FINWELL" aria-label="About FINWELL"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>About FINWELL</span></a>
     </nav>
     <div class="sidebar-footer">
       <div class="sidebar-user">
@@ -52,7 +48,7 @@
   <!-- Shared Main Container -->
   <main class="main-content">
     <header class="top-header">
-      <button type="button" class="sidebar-toggle btn-icon" id="sidebarToggle" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="appSidebar" title="Collapse navigation">☰</button>
+      <button type="button" class="sidebar-toggle btn-icon" id="sidebarToggle" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="appSidebar" title="Collapse navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <a href="#/dashboard" class="brand-lockup header-brand-lockup" data-route="dashboard" aria-label="FINWELL home">
         <svg class="finwell-logo" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
           <rect width="44" height="44" rx="13" fill="var(--gold)"/>
@@ -71,12 +67,9 @@
       </nav>
       <div class="header-actions" id="topHeaderActions">
         <a href="#/predict" class="btn btn-outline btn-sm" data-route="predict" id="hdrActionPredict">New Prediction</a>
-        <button type="button" class="btn btn-primary analyst-only hidden" id="addAppBtn">➕ New Application</button>
-        <a href="#/applications" class="btn btn-outline btn-sm hidden" data-route="applications" id="hdrActionApps">📋 Applications</a>
-        <a href="#/dashboard" class="btn btn-outline btn-sm hidden" data-route="dashboard" id="hdrActionDashboard">📊 Dashboard</a>
-        <button type="button" class="btn btn-outline btn-sm theme-toggle" id="themeToggleBtn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
-          <span aria-hidden="true" id="themeToggleIcon">🌙</span><span id="themeToggleLabel">Dark mode</span>
-        </button>
+        <button type="button" class="btn btn-primary analyst-only hidden" id="addAppBtn">New Application</button>
+        <a href="#/applications" class="btn btn-outline btn-sm hidden" data-route="applications" id="hdrActionApps">Applications</a>
+        <a href="#/dashboard" class="btn btn-outline btn-sm hidden" data-route="dashboard" id="hdrActionDashboard">Dashboard</a>
         <div class="advisor-profile">
           <button type="button" class="advisor-trigger" id="advisorInfoButton" aria-haspopup="dialog" aria-expanded="false" aria-controls="advisorInfoPanel">
             <span class="user-avatar advisor-avatar" id="advisorAvatar" aria-hidden="true">?</span>
@@ -120,28 +113,28 @@
       <section id="view-dashboard" class="spa-view" data-route="dashboard">
         <div class="kpi-grid analytics-kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-icon navy">📋</div>
+            <div class="kpi-icon navy" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
             <div>
               <div class="kpi-value" id="kpiTotal">—</div>
               <div class="kpi-label">Active Applications</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon danger">🚩</div>
+            <div class="kpi-icon danger" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0"/></svg></div>
             <div>
               <div class="kpi-value" id="kpiFlaggedShare">—</div>
               <div class="kpi-label">Share of Logged Predictions Flagged</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon gold">🎯</div>
+            <div class="kpi-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0M7 18a5 5 0 1 1 10 0M12 15l4-6"/><circle cx="12" cy="18" r="1"/></svg></div>
             <div>
               <div class="kpi-value" id="kpiAvgProb">—</div>
-              <div class="kpi-label">Avg Model Probability</div>
+              <div class="kpi-label">Average Risk Score</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon success">🔮</div>
+            <div class="kpi-icon success" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg></div>
             <div>
               <div class="kpi-value" id="kpiTotalPreds">—</div>
               <div class="kpi-label">Total Logged Predictions</div>
@@ -152,7 +145,7 @@
         <div class="card" style="margin-bottom:24px;">
           <div class="card-header">
             <div>
-              <div class="card-title">📅 Monthly Logged Predictions</div>
+              <div class="card-title">Monthly Logged Predictions</div>
               <div class="card-subtitle">Stored model flags vs. below-threshold scores (human review screening only)</div>
             </div>
             <div style="font-size:0.78rem;color:var(--text-muted);text-align:right;">
@@ -162,7 +155,7 @@
 
           <div id="monthlyChartLegend" class="chart-legend"></div>
           <div class="chart-wrap" id="monthlyChartContainer">
-            <div class="empty-state"><div class="empty-icon">📊</div><p>Loading…</p></div>
+            <div class="empty-state"><p>Loading…</p></div>
           </div>
 
           <div class="table-wrapper" style="margin-top:20px;">
@@ -193,7 +186,7 @@
               </div>
             </div>
             <div id="statusBreakdown">
-              <div class="empty-state"><div class="empty-icon">📊</div><p>Loading…</p></div>
+              <div class="empty-state"><p>Loading…</p></div>
             </div>
           </div>
 
@@ -206,7 +199,7 @@
               <a href="#/analytics" data-route="analytics" class="btn btn-outline btn-sm">Offline Analysis</a>
             </div>
             <div id="recentPredictions">
-              <div class="empty-state"><div class="empty-icon">🔮</div><p>Loading…</p></div>
+              <div class="empty-state"><p>Loading…</p></div>
             </div>
           </div>
         </div>
@@ -247,7 +240,7 @@
           <div style="padding:20px 24px;">
             <div class="table-toolbar">
               <div class="search-box">
-                <span class="search-icon">🔍</span>
+                <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span>
                 <input type="text" id="searchInput" aria-label="Search by Customer ID" placeholder="Search by Customer ID…"/>
               </div>
               <div style="display:flex;gap:10px;align-items:center;">
@@ -258,7 +251,7 @@
                   <option value="rejected">Rejected</option>
                   <option value="review">Under Review</option>
                 </select>
-                <button type="button" class="btn btn-outline btn-sm" id="refreshBtn">🔄 Refresh</button>
+                <button type="button" class="btn btn-outline btn-sm" id="refreshBtn">Refresh</button>
               </div>
             </div>
           </div>
@@ -308,7 +301,7 @@
               </div>
             </div>
 
-            <div id="predictAlert" class="alert alert-error hidden"><span>⚠️</span><span id="predictAlertMsg"></span></div>
+            <div id="predictAlert" class="alert alert-error hidden"><span id="predictAlertMsg"></span></div>
 
             <form id="predictForm">
               <div class="form-group">
@@ -319,12 +312,14 @@
 
               <div class="form-row">
                 <div class="form-group">
-                  <label class="form-label" for="p_ext2">External Source 2 <span class="required">*</span></label>
-                  <input type="number" id="p_ext2" class="form-control" placeholder="0.0 – 1.0" step="any" min="0" max="1" required/>
+                  <label class="form-label" for="p_ext2">External Risk Score 2 <span class="required">*</span></label>
+                  <input type="number" id="p_ext2" class="form-control" placeholder="0.0 – 1.0" step="any" min="0" max="1" required aria-describedby="p_ext2_hint"/>
+                  <div class="form-hint" id="p_ext2_hint">Use the matching normalized score from the approved data source. This project does not identify the source or vendor.</div>
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="p_ext3">External Source 3</label>
-                  <input type="number" id="p_ext3" class="form-control" placeholder="0.0 – 1.0" step="any" min="0" max="1"/>
+                  <label class="form-label" for="p_ext3">External Risk Score 3</label>
+                  <input type="number" id="p_ext3" class="form-control" placeholder="0.0 – 1.0" step="any" min="0" max="1" aria-describedby="p_ext3_hint"/>
+                  <div class="form-hint" id="p_ext3_hint">Optional. Use only when the matching score is available from the approved data source.</div>
                 </div>
               </div>
               <div class="form-row">
@@ -403,10 +398,10 @@
 
               <div style="display:flex;gap:10px;margin-top:8px;">
                 <button type="submit" class="btn btn-primary" id="predictBtn" style="flex:1;padding:12px;">
-                  <span id="predictBtnText">🔮 Run Prediction</span>
+                  <span id="predictBtnText">Run Risk Assessment</span>
                   <span id="predictSpinner" class="spinner hidden"></span>
                 </button>
-                <button type="button" class="btn btn-outline" id="clearFormBtn">🗑️ Clear</button>
+                <button type="button" class="btn btn-outline" id="clearFormBtn">Clear Form</button>
               </div>
             </form>
           </div>
@@ -475,7 +470,7 @@
               </div>
 
               <div style="padding:12px 0 4px; font-size:0.72rem; color:var(--text-muted); text-align:center; border-top:1px solid var(--border); margin-top:14px;">
-                ⚠️ Academic demonstration only.<br/>Not for actual lending decisions.
+                Academic demonstration only.<br/>Not for actual lending decisions.
               </div>
             </div>
           </div>
@@ -498,28 +493,28 @@
 
         <div class="kpi-grid analytics-kpi-grid" style="margin-bottom:20px;">
           <div class="kpi-card">
-            <div class="kpi-icon navy">📋</div>
+            <div class="kpi-icon navy" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
             <div>
               <div class="kpi-value" id="aTotal">—</div>
               <div class="kpi-label">Active Applications</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon gold">🔮</div>
+            <div class="kpi-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg></div>
             <div>
               <div class="kpi-value" id="aPreds">—</div>
               <div class="kpi-label">Logged Predictions</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon danger">🚩</div>
+            <div class="kpi-icon danger" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0"/></svg></div>
             <div>
               <div class="kpi-value" id="aFlaggedShare">—</div>
               <div class="kpi-label">Flagged for Review</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon success">📊</div>
+            <div class="kpi-icon success" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg></div>
             <div>
               <div class="kpi-value" id="aAvgProb">—</div>
               <div class="kpi-label">Avg Risk Score</div>
@@ -531,13 +526,13 @@
           <div class="card" style="margin-bottom:0;">
             <div class="card-header">
               <div>
-                <div class="card-title">📅 Six-Month Prediction Trend (Live Data)</div>
+                <div class="card-title">Six-Month Prediction Trend (Live Data)</div>
                 <div class="card-subtitle">Monthly count of predictions flagged for review vs. below threshold</div>
               </div>
             </div>
             <div id="aMonthlyLegend" class="chart-legend"></div>
             <div id="aMonthlyChartContainer" style="width:100%;min-width:0;min-height:260px;">
-              <div class="empty-state"><div class="empty-icon">📅</div><p>Loading live trends…</p></div>
+              <div class="empty-state"><p>Loading live trends…</p></div>
             </div>
             <div class="source-note">
               <strong>What this shows:</strong> Stored model risk scores grouped by month.
@@ -548,12 +543,12 @@
           <div class="card" style="margin-bottom:0;">
             <div class="card-header">
               <div>
-                <div class="card-title">🗂️ Application Workflow Status (Live Data)</div>
+                <div class="card-title">Application Workflow Status (Live Data)</div>
                 <div class="card-subtitle">Plain-language queue counts across active customer records</div>
               </div>
             </div>
             <div id="aStatusBreakdown">
-              <div class="empty-state"><div class="empty-icon">📋</div><p>Loading status breakdown…</p></div>
+              <div class="empty-state"><p>Loading status breakdown…</p></div>
             </div>
             <div class="source-note">
               <strong>Workflow status only:</strong> Labels such as Approved or Rejected indicate workflow queue states, not verified repayment outcomes.
@@ -620,7 +615,7 @@
           <div style="padding-top:16px;border-top:1px solid var(--border);">
             <div class="card-header" style="margin-bottom:14px;">
               <div>
-                <div class="card-title" style="font-size:1rem;">🔍 Inspect One Model at a Time (Offline Validation Curves)</div>
+                <div class="card-title" style="font-size:1rem;">Inspect One Model at a Time (Offline Validation Curves)</div>
                 <div class="card-subtitle">
                   Choose one candidate configuration to inspect its Precision–Recall trade-off and simulated cost curve cleanly
                   <span class="active-model-badge" id="ccSelectedModelPill" style="margin-left:6px;">Active: Loading…</span>
@@ -635,7 +630,7 @@
             <div style="margin-bottom:26px;">
               <div class="card-header" style="padding:0 0 8px 0;border-bottom:1px solid var(--border);margin-bottom:10px;">
                 <div>
-                  <div class="card-title" style="font-size:0.96rem;">🎯 Precision–Recall Curve (Offline Validation — Selected Model)</div>
+                  <div class="card-title" style="font-size:0.96rem;">Precision–Recall Curve (Offline Validation — Selected Model)</div>
                   <div class="card-subtitle">Trade-off between catching defaults (Recall) and keeping review flags accurate (Precision); hover any curve point for exact threshold metrics</div>
                 </div>
                 <div style="display:flex;gap:8px;align-items:center;">
@@ -645,7 +640,7 @@
               </div>
               <div id="ccPrLegend" class="chart-legend"></div>
               <div id="ccPrChartContainer" style="width:100%;min-width:0;min-height:360px;">
-                <div class="empty-state"><div class="empty-icon">🎯</div><p>Loading…</p></div>
+                <div class="empty-state"><p>Loading…</p></div>
               </div>
               <div id="ccPrSummaryBox" class="source-note" style="background:var(--gold-pale);color:var(--text);">
                 Loading precision–recall summary…
@@ -655,7 +650,7 @@
             <div>
               <div class="card-header" style="padding:0 0 8px 0;border-bottom:1px solid var(--border);margin-bottom:10px;">
                 <div>
-                  <div class="card-title" style="font-size:0.96rem;">📉 Threshold vs. Simulated Cost (Offline Validation — Selected Model)</div>
+                  <div class="card-title" style="font-size:0.96rem;">Threshold vs. Simulated Cost (Offline Validation — Selected Model)</div>
                   <div class="card-subtitle" id="ccCostSubtitle">Loading primary scenario cost comparison…</div>
                 </div>
                 <div style="display:flex;gap:8px;align-items:center;">
@@ -665,7 +660,7 @@
               </div>
               <div id="ccCostLegend" class="chart-legend"></div>
               <div id="ccCostChartContainer" style="width:100%;min-width:0;min-height:360px;">
-                <div class="empty-state"><div class="empty-icon">📉</div><p>Loading…</p></div>
+                <div class="empty-state"><p>Loading…</p></div>
               </div>
               <div id="ccCostSummaryBox" class="source-note" style="background:var(--gold-pale);color:var(--text);">
                 Loading cost-threshold summary…
@@ -686,7 +681,7 @@
         <div class="card" style="margin-bottom:24px;">
           <div class="card-header">
             <div>
-              <div class="card-title">⚖️ Selected Model Decision Summary &amp; Confusion Counts</div>
+              <div class="card-title">Selected Model Decision Summary &amp; Confusion Counts</div>
               <div class="card-subtitle" id="decisionSummarySubtitle">Showing offline primary-scenario outcome counts for the selected candidate configuration</div>
             </div>
           </div>
@@ -745,14 +740,14 @@
 
         <!-- EXPANDABLE 1: DETAILED DIAGNOSTICS -->
         <details class="spa-details" id="detailedDiagnosticsSection">
-          <summary>🔬 Detailed diagnostics (20% held-out split, subgroup metrics, all 9 scenarios, and additional benchmark curves)</summary>
+          <summary>Detailed diagnostics (20% held-out split, subgroup metrics, all 9 scenarios, and additional benchmark curves)</summary>
           <div class="spa-details-body">
 
             <!-- Held-Out Evaluation -->
             <div class="card" id="holdoutEvaluationCard">
               <div class="card-header">
                 <div>
-                  <div class="card-title">🧪 Held-out evaluation (Independent 20% split)</div>
+                  <div class="card-title">Held-out evaluation (Independent 20% split)</div>
                   <div class="card-subtitle" id="hoSectionSubtitle">Loading independent 20% held-out evaluation…</div>
                 </div>
               </div>
@@ -785,7 +780,7 @@
               <div>
                 <div class="card-header" style="padding:0 0 10px 0;border-bottom:1px solid var(--border);margin-bottom:12px;">
                   <div>
-                    <div class="card-title" style="font-size:0.95rem;">🧩 Held-out subgroup metrics (CODE_GENDER, exploratory)</div>
+                    <div class="card-title" style="font-size:0.95rem;">Held-out subgroup metrics (CODE_GENDER, exploratory)</div>
                     <div class="card-subtitle">Exploratory subgroup diagnostics on held-out rows — not an independent fairness certification</div>
                   </div>
                   <div style="display:flex;gap:8px;align-items:center;">
@@ -822,7 +817,7 @@
             <div class="card" id="subgroupDiagnosticsCard">
               <div class="card-header">
                 <div>
-                  <div class="card-title">🧩 Offline subgroup diagnostics (Validation split)</div>
+                  <div class="card-title">Offline subgroup diagnostics (Validation split)</div>
                   <div class="card-subtitle" id="sgSectionSubtitle">Loading exploratory subgroup diagnostics by CODE_GENDER…</div>
                 </div>
                 <div style="display:flex;gap:8px;align-items:center;">
@@ -864,7 +859,7 @@
             <div class="card">
               <div class="card-header">
                 <div>
-                  <div class="card-title">📊 All Saved Sensitivity Scenarios (Classifier Comparison)</div>
+                  <div class="card-title">All Saved Sensitivity Scenarios (Classifier Comparison)</div>
                   <div class="card-subtitle">Nine hypothetical LGD / profit-margin assumptions across all configurations (source-dataset units)</div>
                 </div>
                 <div style="display:flex;gap:8px;align-items:center;">
@@ -898,7 +893,7 @@
             <div class="card">
               <div class="card-header">
                 <div>
-                  <div class="card-title">📉 Additional Notebook Exposure Benchmark (XGBoost / LightGBM / CatBoost)</div>
+                  <div class="card-title">Additional Notebook Exposure Benchmark (XGBoost / LightGBM / CatBoost)</div>
                   <div class="card-subtitle" id="thresholdPrimarySubtitle">Loading primary scenario assumptions…</div>
                 </div>
                 <div style="display:flex;gap:8px;align-items:center;">
@@ -908,7 +903,7 @@
               </div>
               <div id="thresholdChartLegend" class="chart-legend"></div>
               <div id="thresholdChartContainer" style="width:100%;min-width:0;min-height:300px;">
-                <div class="empty-state"><div class="empty-icon">📉</div><p>Loading…</p></div>
+                <div class="empty-state"><p>Loading…</p></div>
               </div>
               <div id="thresholdSummaryBox" class="source-note" style="background:var(--gold-pale);color:var(--text);">Loading model minima…</div>
               <div class="table-wrapper" style="margin-top:14px;">
@@ -933,13 +928,13 @@
               <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border);">
                 <div class="card-header" style="margin-bottom:10px;">
                   <div>
-                    <div class="card-title" style="font-size:0.95rem;">📊 Scenario Sensitivity Across Notebook Candidates</div>
+                    <div class="card-title" style="font-size:0.95rem;">Scenario Sensitivity Across Notebook Candidates</div>
                     <div class="card-subtitle">Nine hypothetical LGD / profit-margin scenarios (source-dataset units)</div>
                   </div>
                 </div>
                 <div id="scenarioChartLegend" class="chart-legend"></div>
                 <div id="scenarioChartContainer" style="width:100%;min-width:0;min-height:300px;">
-                  <div class="empty-state"><div class="empty-icon">📊</div><p>Loading…</p></div>
+                  <div class="empty-state"><p>Loading…</p></div>
                 </div>
                 <div class="table-wrapper" style="margin-top:14px;max-height:300px;overflow-y:auto;">
                   <table class="compact-table" aria-label="Offline scenario comparison by Scenario and Model">
@@ -963,7 +958,7 @@
               <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border);">
                 <div class="card-header" style="margin-bottom:10px;">
                   <div>
-                    <div class="card-title" style="font-size:0.95rem;">🎯 Sampled Precision–Recall Curves (Notebook Candidates)</div>
+                    <div class="card-title" style="font-size:0.95rem;">Sampled Precision–Recall Curves (Notebook Candidates)</div>
                     <div class="card-subtitle">Sampled validation curves from saved threshold rows (0.01 to 0.99)</div>
                   </div>
                   <div style="display:flex;gap:8px;align-items:center;">
@@ -973,7 +968,7 @@
                 </div>
                 <div id="prChartLegend" class="chart-legend"></div>
                 <div id="prChartContainer" style="width:100%;min-width:0;min-height:300px;">
-                  <div class="empty-state"><div class="empty-icon">🎯</div><p>Loading…</p></div>
+                  <div class="empty-state"><p>Loading…</p></div>
                 </div>
                 <div id="prSummaryBox" class="source-note" style="background:var(--gold-pale);color:var(--text);">Loading sampled precision–recall summary…</div>
                 <div class="table-wrapper" style="margin-top:14px;max-height:300px;overflow-y:auto;">
@@ -999,12 +994,12 @@
 
         <!-- EXPANDABLE 2: METHODOLOGY AND LIMITATIONS -->
         <details class="spa-details" id="methodologyLimitationsSection">
-          <summary>📐 Methodology and limitations (Cost assumptions, glossary, and caveats)</summary>
+          <summary>Methodology and limitations (Cost assumptions, glossary, and caveats)</summary>
           <div class="spa-details-body">
             <div class="card" id="costAssumptionsCard">
               <div class="card-header">
                 <div>
-                  <div class="card-title">📐 Cost assumptions &amp; dataset scope</div>
+                  <div class="card-title">Cost assumptions &amp; dataset scope</div>
                   <div class="card-subtitle">Read-only assumptions, units, formula, and dataset scope behind the saved cost-analysis results</div>
                 </div>
               </div>
@@ -1016,7 +1011,7 @@
             <div class="card">
               <div class="card-header">
                 <div>
-                  <div class="card-title">📖 Quick Glossary &amp; Key Caveats</div>
+                  <div class="card-title">Quick Glossary &amp; Key Caveats</div>
                   <div class="card-subtitle">Concise definitions for evaluator questions</div>
                 </div>
               </div>
@@ -1051,7 +1046,7 @@
             <div class="card" id="responsibleUseImpactCard" style="margin-top:16px;">
               <div class="card-header">
                 <div>
-                  <div class="card-title">🛡️ Responsible use, social impact &amp; sustainability</div>
+                  <div class="card-title">Responsible use, social impact &amp; sustainability</div>
                   <div class="card-subtitle">What this prototype can support, what it cannot establish, and what must be reviewed before real use</div>
                 </div>
               </div>
@@ -1104,15 +1099,15 @@
         </div>
         <div class="about-feature-grid">
           <a href="#/applications" data-route="applications" class="about-feature-card">
-            <span class="about-feature-icon">▤</span><strong>Applications</strong>
+            <span class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><strong>Applications</strong>
             <span>Search by Customer ID, review application details, and track workflow status.</span>
           </a>
           <a href="#/predict" data-route="predict" class="about-feature-card">
-            <span class="about-feature-icon">◉</span><strong>Risk screening</strong>
+            <span class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="3"/><path d="m16 16 5 5"/></svg></span><strong>Risk screening</strong>
             <span>Generate a model risk score and an advisory review flag.</span>
           </a>
           <a href="#/analytics" data-route="analytics" class="about-feature-card">
-            <span class="about-feature-icon">⌁</span><strong>Analytics</strong>
+            <span class="about-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 15l4-4 3 2 5-6"/></svg></span><strong>Analytics</strong>
             <span>Explore live workflow summaries separately from offline model evaluation.</span>
           </a>
         </div>
@@ -1157,7 +1152,7 @@
       <button type="button" class="modal-close" id="closeModal">✕</button>
     </div>
     <div class="modal-body">
-      <div id="modalAlert" class="alert alert-error hidden"><span>⚠️</span><span id="modalAlertMsg"></span></div>
+      <div id="modalAlert" class="alert alert-error hidden"><span id="modalAlertMsg"></span></div>
       <form id="appForm">
         <input type="hidden" id="editId"/>
         <div class="form-row">
@@ -1240,12 +1235,14 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label" for="f_ext_source_2">External Source 2</label>
-            <input type="number" id="f_ext_source_2" class="form-control" placeholder="0.0 – 1.0" step="any" min="0" max="1"/>
+            <label class="form-label" for="f_ext_source_2">External Risk Score 2</label>
+            <input type="number" id="f_ext_source_2" class="form-control" placeholder="0.0 – 1.0" step="any" min="0" max="1" aria-describedby="f_ext_source_2_hint"/>
+            <div class="form-hint" id="f_ext_source_2_hint">Use the matching normalized score from the approved data source. This project does not identify the source or vendor.</div>
           </div>
           <div class="form-group">
-            <label class="form-label" for="f_ext_source_3">External Source 3</label>
-            <input type="number" id="f_ext_source_3" class="form-control" placeholder="0.0 – 1.0" step="any" min="0" max="1"/>
+            <label class="form-label" for="f_ext_source_3">External Risk Score 3</label>
+            <input type="number" id="f_ext_source_3" class="form-control" placeholder="0.0 – 1.0" step="any" min="0" max="1" aria-describedby="f_ext_source_3_hint"/>
+            <div class="form-hint" id="f_ext_source_3_hint">Optional. Use only when the matching score is available from the approved data source.</div>
           </div>
         </div>
         <div class="form-row">
@@ -1274,7 +1271,7 @@
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" id="cancelModal">Cancel</button>
-      <button type="button" class="btn btn-primary" id="saveAppBtn">💾 Save Application</button>
+      <button type="button" class="btn btn-primary" id="saveAppBtn">Save Application</button>
     </div>
   </div>
 </div>
@@ -1282,23 +1279,23 @@
 <!-- Applications Confirm Delete Modal -->
 <div class="confirm-overlay" id="appConfirmOverlay">
   <div class="confirm-box">
-    <h3>🗑️ Delete Application?</h3>
+    <h3>Archive Application?</h3>
     <p id="appConfirmMsg">This action will soft-delete the application and all linked predictions will be archived.</p>
     <div class="confirm-actions">
       <button type="button" class="btn btn-secondary" id="appConfirmCancel">Cancel</button>
-      <button type="button" class="btn btn-danger" id="appConfirmOk">Yes, Delete</button>
+      <button type="button" class="btn btn-danger" id="appConfirmOk">Confirm Archive</button>
     </div>
   </div>
 </div>
 
 <div class="toast-container" id="toastContainer"></div>
 <script src="js/config.js"></script>
-<script src="js/api.js"></script>
+<script src="js/api.js?v=light-ui-2"></script>
 <script src="js/auth.js?v=single-advisor-1"></script>
-<script src="js/dashboard.js?v=palette-indigo-1"></script>
-<script src="js/applications.js"></script>
-<script src="js/predict.js"></script>
-<script src="js/analytics.js?v=palette-indigo-1"></script>
-<script src="js/spa.js?v=single-advisor-1"></script>
+<script src="js/dashboard.js?v=light-ui-2"></script>
+<script src="js/applications.js?v=light-ui-2"></script>
+<script src="js/predict.js?v=light-ui-2"></script>
+<script src="js/analytics.js?v=light-ui-2"></script>
+<script src="js/spa.js?v=light-ui-2"></script>
 </body>
 </html>

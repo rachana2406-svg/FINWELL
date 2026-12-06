@@ -195,7 +195,7 @@ function setSubmitBusy(busy) {
   const btnText = document.getElementById('predictBtnText');
   btn.disabled = busy;
   spinner.classList.toggle('hidden', !busy);
-  btnText.textContent = busy ? 'Running model…' : '🔮 Run Prediction';
+  btnText.textContent = busy ? 'Running model…' : 'Run Risk Assessment';
 }
 
 async function handlePredict(e) {
@@ -216,7 +216,7 @@ async function handlePredict(e) {
   const income = getNum('p_income');
   if (ext2 === null || credit === null || income === null) {
     clearPredictionResult();
-    showPredictError('External Source 2, Credit Amount, and Total Income are required.');
+    showPredictError('External Risk Score 2, Credit Amount, and Total Income are required.');
     return;
   }
 
@@ -293,7 +293,7 @@ async function handlePredict(e) {
   animateGauge(res.default_probability, res.threshold, res.prediction);
   renderResultCard(res);
   showToast(
-    res.customer_ref ? `Prediction saved (${res.customer_ref}) ✓` : 'Prediction saved to database ✓',
+    res.customer_ref ? `Prediction saved (${res.customer_ref})` : 'Prediction saved to database',
     'success'
   );
 }
@@ -337,7 +337,7 @@ function animateGauge(probability, threshold, prediction) {
   }
 
   const statusEl = document.getElementById('gaugeStatus');
-  statusEl.textContent = isRisk ? '⚠️ Flagged for Human Review' : '✅ Below Review Threshold';
+  statusEl.textContent = isRisk ? 'Flagged for Human Review' : 'Below Review Threshold';
   statusEl.className   = `gauge-status ${isRisk ? 'risk' : 'safe'}`;
 }
 
@@ -394,8 +394,8 @@ function renderResultCard(res) {
 
   card.className = `result-card ${isRisk ? 'risk' : 'safe'}`;
   document.getElementById('resultTitle').textContent = isRisk
-    ? '⚠️ Elevated Risk — Flagged for Review'
-    : '✅ Lower Risk — Below Threshold';
+    ? 'Elevated Risk — Flagged for Review'
+    : 'Lower Risk — Below Threshold';
   document.getElementById('rProb').textContent = (res.default_probability * 100).toFixed(2) + '%';
   document.getElementById('rThreshold').textContent =
     res.threshold != null
