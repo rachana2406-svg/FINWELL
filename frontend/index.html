@@ -487,18 +487,6 @@
            ================================================================ -->
       <section id="view-analytics" class="spa-view hidden" data-route="analytics">
 
-        <div class="offline-banner" id="liveThresholdNotice">
-          <strong>Live Portfolio vs. Saved Offline Evaluation:</strong>
-          Section 1 below shows <strong>live application and prediction data</strong> from the MySQL database and updates when records are saved.
-          Sections 2 and 3 show <strong>saved offline validation benchmarks</strong> from <code>application_train.csv</code>: they do <strong>not</strong> change when you score a new customer, and they <strong>do not change the threshold used for live predictions</strong>
-          (<strong id="liveThresholdValue">Loading live threshold…</strong>).
-        </div>
-
-        <div id="analyticsSyntheticBanner" class="alert alert-warning hidden" style="margin-bottom:20px;">
-          <span>🧪</span>
-          <span id="analyticsSyntheticText"></span>
-        </div>
-
         <!-- SECTION 1: LIVE PORTFOLIO -->
         <div class="section-heading-bar">
           <div>

@@ -300,9 +300,9 @@ def test_frontend_has_no_chartjs_no_inr_on_offline_charts_and_no_unsafe_dom():
     assert "source-dataset units" in analytics_js
     assert "historical" not in analytics_html.lower()
     assert "historical" not in analytics_js.lower()
-    assert "liveThresholdNotice" in analytics_html
-    assert "liveThresholdValue" in analytics_html
-    assert "do not change the threshold used for live predictions" in analytics_html.lower()
+    assert "liveThresholdNotice" not in analytics_html
+    assert "liveThresholdValue" not in analytics_html
+    assert "live portfolio vs. saved offline evaluation" not in analytics_html.lower()
     assert "renderLiveThresholdLabel" in analytics_js
     assert "costAssumptionsCard" in analytics_html
     assert "costAssumptionsContent" in analytics_html

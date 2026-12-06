@@ -379,20 +379,6 @@ async function loadSummary() {
 
   renderPortfolioStatusBreakdown(data);
 
-  const banner = document.getElementById('analyticsSyntheticBanner');
-  const bannerText = document.getElementById('analyticsSyntheticText');
-  if (banner && bannerText) {
-    if (data.has_synthetic_demo) {
-      const appsN = Number(data.synthetic_application_count || 0).toLocaleString();
-      const predsN = Number(data.synthetic_prediction_count || 0).toLocaleString();
-      bannerText.textContent =
-        `Generated Synthetic Demo Records Included in Section 1 Live KPIs: ${appsN} synthetic applications and ${predsN} predictions (DEMO-* Customer IDs) use generated demo dates for local testing only — not actual NBFC customer history or verified repayment outcomes. Saved offline benchmarks in Sections 2 and 3 remain fixed.`;
-      banner.classList.remove('hidden');
-    } else {
-      banner.classList.add('hidden');
-      bannerText.textContent = '';
-    }
-  }
 }
 
 async function loadAnalyticsMonthly() {
