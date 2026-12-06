@@ -113,67 +113,28 @@
       <section id="view-dashboard" class="spa-view" data-route="dashboard">
         <div class="kpi-grid analytics-kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-icon navy" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
             <div>
               <div class="kpi-value" id="kpiTotal">—</div>
               <div class="kpi-label">Active Applications</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon danger" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0"/></svg></div>
             <div>
               <div class="kpi-value" id="kpiFlaggedShare">—</div>
               <div class="kpi-label">Share of Logged Predictions Flagged</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0M7 18a5 5 0 1 1 10 0M12 15l4-6"/><circle cx="12" cy="18" r="1"/></svg></div>
             <div>
               <div class="kpi-value" id="kpiAvgProb">—</div>
               <div class="kpi-label">Average Risk Score</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon success" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg></div>
             <div>
               <div class="kpi-value" id="kpiTotalPreds">—</div>
               <div class="kpi-label">Total Logged Predictions</div>
             </div>
-          </div>
-        </div>
-
-        <div class="card" style="margin-bottom:24px;">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Monthly Logged Predictions</div>
-              <div class="card-subtitle">Stored model flags vs. below-threshold scores (human review screening only)</div>
-            </div>
-            <div style="font-size:0.78rem;color:var(--text-muted);text-align:right;">
-              App Review Threshold: <strong id="dashThreshold" style="color:var(--gold);">—</strong>
-            </div>
-          </div>
-
-          <div id="monthlyChartLegend" class="chart-legend"></div>
-          <div class="chart-wrap" id="monthlyChartContainer">
-            <div class="empty-state"><p>Loading…</p></div>
-          </div>
-
-          <div class="table-wrapper" style="margin-top:20px;">
-            <table class="compact-table" aria-label="Monthly logged prediction summary">
-              <thead>
-                <tr>
-                  <th>Month</th>
-                  <th>Total Logged</th>
-                  <th style="color:#A95D5B;">Flagged for Review</th>
-                  <th style="color:#58816B;">Below Threshold</th>
-                  <th>Flagged Share</th>
-                  <th>Avg Model Probability</th>
-                </tr>
-              </thead>
-              <tbody id="monthlyTable">
-                <tr><td colspan="6" class="text-center text-muted" style="padding:20px;">Loading…</td></tr>
-              </tbody>
-            </table>
           </div>
         </div>
 
@@ -493,28 +454,24 @@
 
         <div class="kpi-grid analytics-kpi-grid" style="margin-bottom:20px;">
           <div class="kpi-card">
-            <div class="kpi-icon navy" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
             <div>
               <div class="kpi-value" id="aTotal">—</div>
               <div class="kpi-label">Active Applications</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg></div>
             <div>
               <div class="kpi-value" id="aPreds">—</div>
               <div class="kpi-label">Logged Predictions</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon danger" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0"/></svg></div>
             <div>
               <div class="kpi-value" id="aFlaggedShare">—</div>
               <div class="kpi-label">Flagged for Review</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon success" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg></div>
             <div>
               <div class="kpi-value" id="aAvgProb">—</div>
               <div class="kpi-label">Avg Risk Score</div>
@@ -522,24 +479,7 @@
           </div>
         </div>
 
-        <div class="analytics-two-col" style="margin-bottom:24px;">
-          <div class="card" style="margin-bottom:0;">
-            <div class="card-header">
-              <div>
-                <div class="card-title">Six-Month Prediction Trend (Live Data)</div>
-                <div class="card-subtitle">Monthly count of predictions flagged for review vs. below threshold</div>
-              </div>
-            </div>
-            <div id="aMonthlyLegend" class="chart-legend"></div>
-            <div id="aMonthlyChartContainer" style="width:100%;min-width:0;min-height:260px;">
-              <div class="empty-state"><p>Loading live trends…</p></div>
-            </div>
-            <div class="source-note">
-              <strong>What this shows:</strong> Stored model risk scores grouped by month.
-              This database does not store actual loan repayment or default outcomes, so realized default rates are not shown.
-            </div>
-          </div>
-
+        <div class="analytics-two-col" style="margin-bottom:24px;grid-template-columns:1fr;">
           <div class="card" style="margin-bottom:0;">
             <div class="card-header">
               <div>

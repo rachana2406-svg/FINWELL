@@ -287,7 +287,6 @@ async function initAnalytics() {
   bindAnalyticsDetailsOnce();
   await Promise.all([
     loadSummary(),
-    loadAnalyticsMonthly(),
     loadThresholdCurves(),
     loadCostScenarios(),
     loadPrecisionRecall(),
@@ -358,7 +357,7 @@ function renderPortfolioStatusBreakdown(data) {
   sbContainer.replaceChildren(...rows);
 }
 
-// ── Live prediction summary & 6-month trend ──────────────────────
+// ── Live prediction summary ──────────────────────────────────────
 async function loadSummary() {
   const data = await apiFetch('/analytics/summary');
   if (!data || data.error) return;
@@ -380,147 +379,6 @@ async function loadSummary() {
 
   renderPortfolioStatusBreakdown(data);
 
-}
-
-async function loadAnalyticsMonthly() {
-  const container = document.getElementById('aMonthlyChartContainer');
-  if (!container) return;
-  const res = await apiFetch('/analytics/monthly-predictions');
-  if (!res || res.error || !res.has_data || !Array.isArray(res.monthly) || !res.monthly.length) {
-    const leg = document.getElementById('aMonthlyLegend');
-    if (leg) leg.replaceChildren();
-    renderEmptyBox('aMonthlyChartContainer', '', 'No logged predictions yet. Run a prediction to view live monthly activity.');
-    return;
-  }
-  renderAnalyticsMonthlyChart(res.monthly);
-}
-
-function renderAnalyticsMonthlyChart(months) {
-  const container = document.getElementById('aMonthlyChartContainer');
-  const legend = document.getElementById('aMonthlyLegend');
-  if (!container) return;
-  if (legend) {
-    legend.replaceChildren();
-    addLegendItem(legend, '#A95D5B', 'Flagged for Review (count)', { kind: 'bar' });
-    addLegendItem(legend, '#58816B', 'Below Threshold (count)', { kind: 'bar' });
-    addLegendItem(legend, 'var(--chart-accent)', 'Avg Risk Score (%)', { kind: 'line', shape: 'diamond', active: true });
-  }
-
-  registerChartRenderer('aMonthlyChartContainer', () => renderAnalyticsMonthlyChart(months));
-
-  const W = getChartWidth(container, 560), H = 300;
-  const pad = { top: 28, right: 72, bottom: 56, left: 64 };
-  const plotW = W - pad.left - pad.right;
-  const plotH = H - pad.top - pad.bottom;
-
-  const maxCount = Math.max(1, ...months.map(m => Math.max(m.flagged || 0, m.below_threshold || 0)));
-  const maxProbPct = Math.max(20, Math.ceil(Math.max(...months.map(m => (m.avg_prob || 0) * 100)) / 10) * 10);
-
-  const svg = svgEl('svg', {
-    viewBox: `0 0 ${W} ${H}`,
-    class: 'chart-svg',
-    role: 'img',
-    'aria-label': 'Live six-month logged prediction trend showing flagged vs below-threshold counts and average risk score'
-  });
-
-  for (let i = 0; i <= 4; i++) {
-    const frac = i / 4;
-    const y = pad.top + plotH * (1 - frac);
-    svg.appendChild(svgEl('line', { x1: pad.left, y1: y, x2: pad.left + plotW, y2: y, stroke: 'var(--chart-grid)', 'stroke-width': 1 }));
-    svg.appendChild(svgEl('text', { x: pad.left - 10, y: y + 5, 'text-anchor': 'end', fill: 'var(--chart-label)', 'font-size': 14 }, Math.round(maxCount * frac)));
-    svg.appendChild(svgEl('text', { x: pad.left + plotW + 10, y: y + 5, 'text-anchor': 'start', fill: 'var(--chart-label)', 'font-size': 14, 'font-weight': 600 }, `${Math.round(maxProbPct * frac)}%`));
-  }
-
-  svg.appendChild(svgEl('line', { x1: pad.left, y1: pad.top, x2: pad.left, y2: pad.top + plotH, stroke: 'var(--chart-axis)', 'stroke-width': 1.4 }));
-  svg.appendChild(svgEl('line', { x1: pad.left, y1: pad.top + plotH, x2: pad.left + plotW, y2: pad.top + plotH, stroke: 'var(--chart-axis)', 'stroke-width': 1.4 }));
-  svg.appendChild(svgEl('line', { x1: pad.left + plotW, y1: pad.top, x2: pad.left + plotW, y2: pad.top + plotH, stroke: 'var(--chart-accent)', 'stroke-width': 1.4 }));
-
-  // Readable axis titles
-  svg.appendChild(svgEl('text', {
-    x: 18, y: pad.top + plotH / 2,
-    transform: `rotate(-90 18 ${pad.top + plotH / 2})`,
-    'text-anchor': 'middle', fill: 'var(--chart-label)', 'font-size': 14, 'font-weight': 600
-  }, 'Prediction Count'));
-
-  svg.appendChild(svgEl('text', {
-    x: W - 16, y: pad.top + plotH / 2,
-    transform: `rotate(90 ${W - 16} ${pad.top + plotH / 2})`,
-    'text-anchor': 'middle', fill: 'var(--chart-label)', 'font-size': 14, 'font-weight': 600
-  }, 'Avg Risk Score (%)'));
-
-  svg.appendChild(svgEl('text', {
-    x: pad.left + plotW / 2, y: H - 10,
-    'text-anchor': 'middle', fill: 'var(--chart-label)', 'font-size': 14, 'font-weight': 600
-  }, 'Month'));
-
-  const slotW = plotW / months.length;
-  const barW = Math.min(26, Math.max(8, slotW * 0.28));
-  const linePts = [];
-
-  months.forEach((m, idx) => {
-    const cx = pad.left + slotW * (idx + 0.5);
-    const flaggedH = ((m.flagged || 0) / maxCount) * plotH;
-    const belowH = ((m.below_threshold || 0) / maxCount) * plotH;
-
-    const r1 = svgEl('rect', {
-      x: cx - barW - 2, y: pad.top + plotH - flaggedH, width: barW, height: Math.max(0, flaggedH),
-      fill: '#A95D5B', stroke: 'var(--chart-axis)', 'stroke-width': 0.6, rx: 3
-    });
-    r1.appendChild(svgEl('title', {}, `${m.month}: Flagged for review = ${m.flagged}`));
-    svg.appendChild(r1);
-
-    const r2 = svgEl('rect', {
-      x: cx + 2, y: pad.top + plotH - belowH, width: barW, height: Math.max(0, belowH),
-      fill: '#58816B', stroke: 'var(--chart-axis)', 'stroke-width': 0.6, rx: 3
-    });
-    r2.appendChild(svgEl('title', {}, `${m.month}: Below threshold = ${m.below_threshold}`));
-    svg.appendChild(r2);
-
-    const probPct = (m.avg_prob || 0) * 100;
-    const py = pad.top + plotH - (probPct / maxProbPct) * plotH;
-    linePts.push(`${cx.toFixed(1)},${py.toFixed(1)}`);
-
-    svg.appendChild(svgEl('text', { x: cx, y: pad.top + plotH + 21, 'text-anchor': 'middle', fill: 'var(--chart-label)', 'font-size': 13.5 }, m.month));
-  });
-
-  if (linePts.length > 1) {
-    svg.appendChild(svgEl('polyline', { points: linePts.join(' '), fill: 'none', stroke: 'var(--chart-accent)', 'stroke-width': 3.2 }));
-  }
-
-  months.forEach((m, idx) => {
-    const cx = pad.left + slotW * (idx + 0.5);
-    const probPct = (m.avg_prob || 0) * 100;
-    const py = pad.top + plotH - (probPct / maxProbPct) * plotH;
-    const dot = renderMarkerShape('diamond', cx, py, 5.2, 'var(--chart-accent)', '#FFFFFF', 1.8);
-    dot.appendChild(svgEl('title', {}, `${m.month}: Avg risk score = ${probPct.toFixed(1)}%`));
-    svg.appendChild(dot);
-  });
-
-  attachHoverCrosshair(svg, {
-    W, H, pad, plotW, plotH,
-    resolveAt: (svgX) => {
-      const idx = Math.max(0, Math.min(months.length - 1, Math.floor((svgX - pad.left) / slotW)));
-      const m = months[idx];
-      if (!m) return null;
-      const cx = pad.left + slotW * (idx + 0.5);
-      const probPct = (m.avg_prob || 0) * 100;
-      const py = pad.top + plotH - (probPct / maxProbPct) * plotH;
-      return {
-        x: cx,
-        y: py,
-        color: 'var(--chart-accent)',
-        title: `${m.month} (${m.total || 0} logged predictions)`,
-        lines: [
-          `Flagged for Review: ${m.flagged || 0}`,
-          `Below Threshold: ${m.below_threshold || 0}`,
-          `Avg Risk Score: ${probPct.toFixed(1)}%`,
-        ],
-        scope: 'Live database predictions (no verified repayment outcomes)'
-      };
-    }
-  });
-
-  container.replaceChildren(svg);
 }
 
 // ── Offline Chart 1: Threshold vs Simulated Total Cost ───────────

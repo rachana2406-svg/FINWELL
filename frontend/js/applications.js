@@ -208,13 +208,6 @@ async function loadApplications() {
     const btnGroup = document.createElement('div');
     btnGroup.className = 'application-actions';
 
-    const viewBtn = el('button', 'btn btn-sm btn-outline', 'View');
-    viewBtn.type = 'button';
-    viewBtn.title = 'View application and prediction history';
-    viewBtn.setAttribute('aria-label', `View application ${a.customer_ref}`);
-    viewBtn.addEventListener('click', () => viewApp(a.id));
-    btnGroup.appendChild(viewBtn);
-
     if (canEdit) {
       const editBtn = el('button', 'btn btn-sm btn-navy', 'Edit');
       editBtn.type = 'button';
@@ -228,14 +221,15 @@ async function loadApplications() {
       delBtn.setAttribute('aria-label', `Archive application ${a.customer_ref}`);
       delBtn.addEventListener('click', () => confirmDelete(a.id, a.customer_ref));
 
-      const predBtn = el('button', 'btn btn-sm btn-primary', 'Assess');
-      predBtn.type = 'button';
-      predBtn.title = 'Run risk assessment';
-      predBtn.setAttribute('aria-label', `Run risk assessment for ${a.customer_ref}`);
-      predBtn.addEventListener('click', () => predictForApp(a.id));
-
-      btnGroup.append(editBtn, delBtn, predBtn);
+      btnGroup.append(editBtn, delBtn);
     }
+
+    const predBtn = el('button', 'btn btn-sm btn-primary', 'Assess');
+    predBtn.type = 'button';
+    predBtn.title = 'Run risk assessment';
+    predBtn.setAttribute('aria-label', `Run risk assessment for ${a.customer_ref}`);
+    predBtn.addEventListener('click', () => predictForApp(a.id));
+    btnGroup.appendChild(predBtn);
 
     tdActions.appendChild(btnGroup);
     tr.append(tdRef, tdCredit, tdIncome, tdGender, tdEdu, tdStatus, tdProb, tdDate, tdActions);
@@ -447,10 +441,6 @@ async function doDelete(id) {
   showToast('Application archived', 'success');
   pendingDeleteId = null;
   loadApplications();
-}
-
-function viewApp(id) {
-  predictForApp(id);
 }
 
 function predictForApp(id) {

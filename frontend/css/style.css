@@ -159,12 +159,6 @@ input, select, textarea { font-family: inherit; }
 .status-review { background: var(--info); }
 .status-approved { background: var(--success); }
 .status-rejected { background: var(--danger); }
-.kpi-icon svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.kpi-icon { color: var(--navy); }
-.kpi-icon.danger { color: var(--danger); }
-.kpi-icon.gold { color: var(--gold); }
-.kpi-icon.success { color: var(--success); }
-
 .sidebar-footer {
   padding: 16px 20px;
   border-top: 1px solid var(--border);
@@ -296,17 +290,6 @@ input, select, textarea { font-family: inherit; }
   transition: var(--transition);
 }
 .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-.kpi-icon {
-  width: 48px; height: 48px;
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.4rem;
-  flex-shrink: 0;
-}
-.kpi-icon.navy   { background: rgba(55,63,89,0.10); }
-.kpi-icon.gold   { background: rgba(99,102,241,0.11); }
-.kpi-icon.danger { background: rgba(169,93,91,0.10); }
-.kpi-icon.success{ background: rgba(88,129,107,0.10); }
 .kpi-value { font-size: 1.7rem; font-weight: 800; color: var(--navy); line-height: 1; }
 .kpi-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
 .kpi-change { font-size: 0.72rem; margin-top: 6px; }
