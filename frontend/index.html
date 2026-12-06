@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FINWELL — Credit Risk Workspace</title>
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('finwell.theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=single-advisor-1"/>
+</head>
+<body>
+<div class="app-layout" id="appLayout">
+
+  <!-- Shared Sidebar -->
+  <aside class="sidebar" id="appSidebar" aria-label="Primary navigation">
+    <div class="sidebar-brand">
+      <a href="#/dashboard" class="brand-lockup sidebar-brand-lockup" data-route="dashboard" aria-label="FINWELL home">
+        <svg class="finwell-logo" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+          <rect width="44" height="44" rx="13" fill="var(--gold)"/>
+          <path d="M11 31V25M18 31V19M25 31V22M32 31V14" fill="none" stroke="#F8FBFA" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="m10 21 7-5 7 2 10-8" fill="none" stroke="#F8FBFA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="34" cy="10" r="2.4" fill="#F8FBFA"/>
+        </svg>
+        <span class="brand-text"><strong>FINWELL</strong><small>Credit Risk Workspace</small></span>
+      </a>
+    </div>
+    <nav class="sidebar-nav" aria-label="Workspace navigation">
+      <div class="nav-section-label">Workspace</div>
+      <a href="#/dashboard" class="nav-link active" data-route="dashboard" title="Home" aria-label="Home"><span class="nav-icon" aria-hidden="true">⌂</span> <span>Home</span></a>
+      <a href="#/applications" class="nav-link" data-route="applications" title="Applications" aria-label="Applications"><span class="nav-icon" aria-hidden="true">📋</span> <span>Applications</span></a>
+      <a href="#/predict" class="nav-link" data-route="predict" title="New Prediction" aria-label="New Prediction"><span class="nav-icon" aria-hidden="true">◉</span> <span>New Prediction</span></a>
+      <a href="#/analytics" class="nav-link" data-route="analytics" title="Analytics" aria-label="Analytics"><span class="nav-icon" aria-hidden="true">📈</span> <span>Analytics</span></a>
+      <div class="nav-section-label">Information</div>
+      <a href="#/about" class="nav-link" data-route="about" title="About FINWELL" aria-label="About FINWELL"><span class="nav-icon" aria-hidden="true">ⓘ</span> <span>About FINWELL</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebarAvatar">?</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarName">Loading…</div>
+          <div class="user-role" id="sidebarRole"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Shared Main Container -->
+  <main class="main-content">
+    <header class="top-header">
+      <button type="button" class="sidebar-toggle btn-icon" id="sidebarToggle" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="appSidebar" title="Collapse navigation">☰</button>
+      <a href="#/dashboard" class="brand-lockup header-brand-lockup" data-route="dashboard" aria-label="FINWELL home">
+        <svg class="finwell-logo" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+          <rect width="44" height="44" rx="13" fill="var(--gold)"/>
+          <path d="M11 31V25M18 31V19M25 31V22M32 31V14" fill="none" stroke="#F8FBFA" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="m10 21 7-5 7 2 10-8" fill="none" stroke="#F8FBFA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="34" cy="10" r="2.4" fill="#F8FBFA"/>
+        </svg>
+        <span class="header-brand-name">FINWELL</span>
+      </a>
+      <nav class="top-navigation" aria-label="Main navigation">
+        <a href="#/dashboard" class="top-nav-link active" data-route="dashboard">Home</a>
+        <a href="#/applications" class="top-nav-link" data-route="applications">Applications</a>
+        <a href="#/predict" class="top-nav-link" data-route="predict">Prediction</a>
+        <a href="#/analytics" class="top-nav-link" data-route="analytics">Analytics</a>
+        <a href="#/about" class="top-nav-link" data-route="about">About</a>
+      </nav>
+      <div class="header-actions" id="topHeaderActions">
+        <a href="#/predict" class="btn btn-outline btn-sm" data-route="predict" id="hdrActionPredict">New Prediction</a>
+        <button type="button" class="btn btn-primary analyst-only hidden" id="addAppBtn">➕ New Application</button>
+        <a href="#/applications" class="btn btn-outline btn-sm hidden" data-route="applications" id="hdrActionApps">📋 Applications</a>
+        <a href="#/dashboard" class="btn btn-outline btn-sm hidden" data-route="dashboard" id="hdrActionDashboard">📊 Dashboard</a>
+        <button type="button" class="btn btn-outline btn-sm theme-toggle" id="themeToggleBtn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <span aria-hidden="true" id="themeToggleIcon">🌙</span><span id="themeToggleLabel">Dark mode</span>
+        </button>
+        <div class="advisor-profile">
+          <button type="button" class="advisor-trigger" id="advisorInfoButton" aria-haspopup="dialog" aria-expanded="false" aria-controls="advisorInfoPanel">
+            <span class="user-avatar advisor-avatar" id="advisorAvatar" aria-hidden="true">?</span>
+            <span class="advisor-trigger-copy"><strong id="advisorName">Loading…</strong><small id="advisorRole">Advisor</small></span>
+            <span class="advisor-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <section class="advisor-info-panel hidden" id="advisorInfoPanel" role="dialog" aria-labelledby="advisorPanelName">
+            <div class="advisor-panel-heading">Advisor profile</div>
+            <strong id="advisorPanelName">Loading…</strong>
+            <span id="advisorPanelRole" class="advisor-panel-role"></span>
+            <span id="advisorPanelMode" class="advisor-panel-mode"></span>
+          </section>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-body">
+
+      <section class="page-hero" aria-labelledby="topPageTitle">
+        <div class="page-hero-copy">
+          <div class="page-hero-eyebrow" id="heroEyebrow">FINWELL · CREDIT RISK WORKSPACE</div>
+          <h1 class="page-title" id="topPageTitle">Home</h1>
+          <p class="page-subtitle" id="topPageSubtitle">Live prediction monitoring</p>
+        </div>
+        <svg class="page-hero-art" viewBox="0 0 200 120" role="img" aria-label="Decorative risk insights illustration">
+          <rect x="16" y="12" width="168" height="96" rx="18" fill="var(--gold-pale)"/>
+          <path d="M36 86h128" stroke="var(--chart-grid)" stroke-width="2"/>
+          <rect x="44" y="61" width="16" height="25" rx="4" fill="#D4D8ED"/>
+          <rect x="72" y="48" width="16" height="38" rx="4" fill="var(--gold)"/>
+          <rect x="100" y="55" width="16" height="31" rx="4" fill="#A5A6F6"/>
+          <path d="m43 51 29-16 29 8 35-24" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="137" cy="19" r="5" fill="var(--success)" stroke="#F8FBFA" stroke-width="2"/>
+          <path d="m145 64 9 4v8c0 7-4 12-9 15-5-3-9-8-9-15v-8z" fill="#58816B" opacity=".92"/>
+          <path d="m141 76 3 3 6-7" fill="none" stroke="#F8FBFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </section>
+
+      <!-- ================================================================
+           VIEW 1: DASHBOARD
+           ================================================================ -->
+      <section id="view-dashboard" class="spa-view" data-route="dashboard">
+        <div class="kpi-grid analytics-kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon navy">📋</div>
+            <div>
+              <div class="kpi-value" id="kpiTotal">—</div>
+              <div class="kpi-label">Active Applications</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon danger">🚩</div>
+            <div>
+              <div class="kpi-value" id="kpiFlaggedShare">—</div>
+              <div class="kpi-label">Share of Logged Predictions Flagged</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon gold">🎯</div>
+            <div>
+              <div class="kpi-value" id="kpiAvgProb">—</div>
+              <div class="kpi-label">Avg Model Probability</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon success">🔮</div>
+            <div>
+              <div class="kpi-value" id="kpiTotalPreds">—</div>
+              <div class="kpi-label">Total Logged Predictions</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:24px;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📅 Monthly Logged Predictions</div>
+              <div class="card-subtitle">Stored model flags vs. below-threshold scores (human review screening only)</div>
+            </div>
+            <div style="font-size:0.78rem;color:var(--text-muted);text-align:right;">
+              App Review Threshold: <strong id="dashThreshold" style="color:var(--gold);">—</strong>
+            </div>
+          </div>
+
+          <div id="monthlyChartLegend" class="chart-legend"></div>
+          <div class="chart-wrap" id="monthlyChartContainer">
+            <div class="empty-state"><div class="empty-icon">📊</div><p>Loading…</p></div>
+          </div>
+
+          <div class="table-wrapper" style="margin-top:20px;">
+            <table class="compact-table" aria-label="Monthly logged prediction summary">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Total Logged</th>
+                  <th style="color:#A95D5B;">Flagged for Review</th>
+                  <th style="color:#58816B;">Below Threshold</th>
+                  <th>Flagged Share</th>
+                  <th>Avg Model Probability</th>
+                </tr>
+              </thead>
+              <tbody id="monthlyTable">
+                <tr><td colspan="6" class="text-center text-muted" style="padding:20px;">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="dash-split-grid">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Application Workflow Status</div>
+                <div class="card-subtitle">Current application record counts (not repayment outcomes)</div>
+              </div>
+            </div>
+            <div id="statusBreakdown">
+              <div class="empty-state"><div class="empty-icon">📊</div><p>Loading…</p></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Recent Logged Predictions</div>
+                <div class="card-subtitle">Latest model risk scores from database</div>
+              </div>
+              <a href="#/analytics" data-route="analytics" class="btn btn-outline btn-sm">Offline Analysis</a>
+            </div>
+            <div id="recentPredictions">
+              <div class="empty-state"><div class="empty-icon">🔮</div><p>Loading…</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:24px;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Recent Applications</div>
+              <div class="card-subtitle">Last 10 submitted records</div>
+            </div>
+            <a href="#/applications" data-route="applications" class="btn btn-outline btn-sm">View All</a>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer Ref</th>
+                  <th>Credit Amount</th>
+                  <th>Income</th>
+                  <th>Gender</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                </tr>
+              </thead>
+              <tbody id="recentAppsTable">
+                <tr><td colspan="6" class="text-center text-muted" style="padding:24px;">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 2: APPLICATIONS
+           ================================================================ -->
+      <section id="view-applications" class="spa-view hidden" data-route="applications">
+        <div class="card p-0" style="padding:0;">
+          <div style="padding:20px 24px;">
+            <div class="table-toolbar">
+              <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" aria-label="Search by Customer ID" placeholder="Search by Customer ID…"/>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <select class="filter-select" id="statusFilter">
+                  <option value="">All Statuses</option>
+                  <option value="pending">Pending</option>
+                  <option value="approved">Approved</option>
+                  <option value="rejected">Rejected</option>
+                  <option value="review">Under Review</option>
+                </select>
+                <button type="button" class="btn btn-outline btn-sm" id="refreshBtn">🔄 Refresh</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer ID</th>
+                  <th>Credit Amount</th>
+                  <th>Annual Income</th>
+                  <th>Gender</th>
+                  <th>Education</th>
+                  <th>Status</th>
+                  <th>Latest Prediction</th>
+                  <th>Created</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="appsTable">
+                <tr><td colspan="9" class="text-center" style="padding:32px;">
+                  <div class="spinner" style="border-top-color:var(--navy);border-color:var(--border);margin:0 auto;"></div>
+                </td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="padding:12px 24px;">
+            <div class="pagination">
+              <span id="paginationInfo">Loading…</span>
+              <div class="pagination-controls" id="paginationControls"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 3: NEW PREDICTION
+           ================================================================ -->
+      <section id="view-predict" class="spa-view hidden" data-route="predict">
+        <div class="predict-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Customer Data Input</div>
+                <div class="card-subtitle">Fill in the customer's financial and profile information</div>
+              </div>
+            </div>
+
+            <div id="predictAlert" class="alert alert-error hidden"><span>⚠️</span><span id="predictAlertMsg"></span></div>
+
+            <form id="predictForm">
+              <div class="form-group">
+                <label class="form-label" for="p_app_ref">Link to Application (optional)</label>
+                <input type="text" id="p_app_ref" class="form-control" placeholder="Exact Customer Reference e.g. CUST-2024-001"/>
+                <div class="form-hint" id="appLinkHint">Leave blank for a standalone prediction, or enter an exact customer reference</div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="p_ext2">External Source 2 <span class="required">*</span></label>
+                  <input type="number" id="p_ext2" class="form-control" placeholder="0.0 – 1.0" step="any" min="0" max="1" required/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="p_ext3">External Source 3</label>
+                  <input type="number" id="p_ext3" class="form-control" placeholder="0.0 – 1.0" step="any" min="0" max="1"/>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="p_credit">Credit Amount (₹) <span class="required">*</span></label>
+                  <input type="number" id="p_credit" class="form-control" placeholder="e.g. 500000" step="any" min="0.01" required/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="p_annuity">Annual Annuity (₹)</label>
+                  <input type="number" id="p_annuity" class="form-control" placeholder="e.g. 24000" step="any" min="0.01"/>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="p_income">Total Income (₹) <span class="required">*</span></label>
+                  <input type="number" id="p_income" class="form-control" placeholder="e.g. 300000" step="any" min="0.01" required/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="p_fam">Family Members</label>
+                  <input type="number" id="p_fam" class="form-control" placeholder="e.g. 3" step="1" min="1" max="20"/>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="p_birth">Age (years)</label>
+                  <input type="number" id="p_birth" class="form-control" placeholder="e.g. 33" min="0.1" step="0.1"/>
+                  <div class="form-hint">Converted to the model's day value using 365.25 days per year.</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="p_employed">Years Employed</label>
+                  <input type="number" id="p_employed" class="form-control" placeholder="e.g. 5.5" min="0" step="0.1"/>
+                  <label class="form-check-label" style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+                    <input type="checkbox" id="p_not_employed"/> Not currently employed or years unavailable
+                  </label>
+                  <div class="form-hint">Converted to the model's day value. Unavailable employment is handled as missing.</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="p_id_pub">Years Since ID Information Was Updated</label>
+                  <input type="number" id="p_id_pub" class="form-control" placeholder="e.g. 4.2" min="0" step="0.1"/>
+                  <div class="form-hint">Converted to the model's day value using 365.25 days per year.</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="p_region">Region Rating</label>
+                  <select id="p_region" class="form-control">
+                    <option value="">— Select —</option>
+                    <option value="1">1 — Best</option>
+                    <option value="2">2 — Average</option>
+                    <option value="3">3 — Worst</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="p_gender">Gender</label>
+                  <select id="p_gender" class="form-control">
+                    <option value="">— Select —</option>
+                    <option value="M">Male</option>
+                    <option value="F">Female</option>
+                    <option value="XNA">Not specified (XNA)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="p_education">Education Type</label>
+                  <select id="p_education" class="form-control">
+                    <option value="">— Select —</option>
+                    <option value="Higher education">Higher Education</option>
+                    <option value="Secondary / secondary special">Secondary</option>
+                    <option value="Incomplete higher">Incomplete Higher</option>
+                    <option value="Lower secondary">Lower Secondary</option>
+                    <option value="Academic degree">Academic Degree</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:10px;margin-top:8px;">
+                <button type="submit" class="btn btn-primary" id="predictBtn" style="flex:1;padding:12px;">
+                  <span id="predictBtnText">🔮 Run Prediction</span>
+                  <span id="predictSpinner" class="spinner hidden"></span>
+                </button>
+                <button type="button" class="btn btn-outline" id="clearFormBtn">🗑️ Clear</button>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-header">
+                <div class="card-title">Prediction Result</div>
+              </div>
+              <div class="gauge-container">
+                <div class="gauge-ring" id="gaugeRing">
+                  <div class="gauge-inner">
+                    <div class="gauge-value" id="gaugeValue">—</div>
+                    <div class="gauge-label">Risk Score</div>
+                  </div>
+                </div>
+                <div class="gauge-status pending" id="gaugeStatus">Awaiting input…</div>
+              </div>
+
+              <div class="result-card hidden" id="resultCard">
+                <h3 id="resultTitle">Result</h3>
+                <div class="result-row">
+                  <span>Risk Score</span>
+                  <span id="rProb">—</span>
+                </div>
+                <div class="result-row">
+                  <span>Threshold</span>
+                  <span id="rThreshold">—</span>
+                </div>
+                <div class="result-row">
+                  <span>Model recommendation (advisory)</span>
+                  <span id="rDecision">—</span>
+                </div>
+                <div class="result-row">
+                  <span>Realized Cost</span>
+                  <span id="rCost">—</span>
+                </div>
+                <div class="result-row">
+                  <span>Prediction ID</span>
+                  <span id="rId">—</span>
+                </div>
+                <div class="result-row">
+                  <span>Customer ID</span>
+                  <code id="rCustomerRef">—</code>
+                </div>
+              </div>
+
+              <div id="modelProvenanceCard" class="hidden" style="margin-top:14px; padding:12px 14px; border:1px solid var(--border); border-radius:8px; background:var(--light-bg); font-size:0.78rem;">
+                <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">Model provenance (applied by API)</div>
+                <div class="result-row" style="padding:4px 0;">
+                  <span>Decision threshold used</span>
+                  <span id="rProvenanceThreshold">—</span>
+                </div>
+                <div class="result-row" style="padding:4px 0;">
+                  <span>Model fingerprint (SHA-256)</span>
+                  <code id="rModelFingerprint">—</code>
+                </div>
+                <details id="rProvenanceDetails" style="margin-top:6px;">
+                  <summary style="cursor:pointer; color:var(--text-muted);">Full model SHA-256</summary>
+                  <div id="rModelShaFull" style="margin-top:6px; word-break:break-all; font-family:monospace; font-size:0.72rem;">—</div>
+                </details>
+              </div>
+
+              <div id="predictAdvisoryNote" style="padding:10px 12px; font-size:0.76rem; color:var(--text-muted); background:var(--light-bg); border-radius:8px; margin-top:14px; line-height:1.5;">
+                <strong>Advisory only:</strong> Generating a prediction does not set, approve, reject, or change the application's final status.
+              </div>
+
+              <div style="padding:12px 0 4px; font-size:0.72rem; color:var(--text-muted); text-align:center; border-top:1px solid var(--border); margin-top:14px;">
+                ⚠️ Academic demonstration only.<br/>Not for actual lending decisions.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 4: ANALYTICS (3-Section Guided Narrative + Expandables)
+           ================================================================ -->
+      <section id="view-analytics" class="spa-view hidden" data-route="analytics">
+
+        <div class="offline-banner" id="liveThresholdNotice">
+          <strong>Live Portfolio vs. Saved Offline Evaluation:</strong>
+          Section 1 below shows <strong>live application and prediction data</strong> from the MySQL database and updates when records are saved.
+          Sections 2 and 3 show <strong>saved offline validation benchmarks</strong> from <code>application_train.csv</code>: they do <strong>not</strong> change when you score a new customer, and they <strong>do not change the threshold used for live predictions</strong>
+          (<strong id="liveThresholdValue">Loading live threshold…</strong>).
+        </div>
+
+        <div id="analyticsSyntheticBanner" class="alert alert-warning hidden" style="margin-bottom:20px;">
+          <span>🧪</span>
+          <span id="analyticsSyntheticText"></span>
+        </div>
+
+        <!-- SECTION 1: LIVE PORTFOLIO -->
+        <div class="section-heading-bar">
+          <div>
+            <span class="section-kicker live">Section 1 · Live Database</span>
+            <h2 class="section-heading-title">1. Live portfolio</h2>
+            <p class="section-heading-sub">Real-time summary of active applications and stored predictions in MySQL (no verified actual repayment outcomes stored).</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid analytics-kpi-grid" style="margin-bottom:20px;">
+          <div class="kpi-card">
+            <div class="kpi-icon navy">📋</div>
+            <div>
+              <div class="kpi-value" id="aTotal">—</div>
+              <div class="kpi-label">Active Applications</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon gold">🔮</div>
+            <div>
+              <div class="kpi-value" id="aPreds">—</div>
+              <div class="kpi-label">Logged Predictions</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon danger">🚩</div>
+            <div>
+              <div class="kpi-value" id="aFlaggedShare">—</div>
+              <div class="kpi-label">Flagged for Review</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon success">📊</div>
+            <div>
+              <div class="kpi-value" id="aAvgProb">—</div>
+              <div class="kpi-label">Avg Risk Score</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="analytics-two-col" style="margin-bottom:24px;">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📅 Six-Month Prediction Trend (Live Data)</div>
+                <div class="card-subtitle">Monthly count of predictions flagged for review vs. below threshold</div>
+              </div>
+            </div>
+            <div id="aMonthlyLegend" class="chart-legend"></div>
+            <div id="aMonthlyChartContainer" style="width:100%;min-width:0;min-height:260px;">
+              <div class="empty-state"><div class="empty-icon">📅</div><p>Loading live trends…</p></div>
+            </div>
+            <div class="source-note">
+              <strong>What this shows:</strong> Stored model risk scores grouped by month.
+              This database does not store actual loan repayment or default outcomes, so realized default rates are not shown.
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🗂️ Application Workflow Status (Live Data)</div>
+                <div class="card-subtitle">Plain-language queue counts across active customer records</div>
+              </div>
+            </div>
+            <div id="aStatusBreakdown">
+              <div class="empty-state"><div class="empty-icon">📋</div><p>Loading status breakdown…</p></div>
+            </div>
+            <div class="source-note">
+              <strong>Workflow status only:</strong> Labels such as Approved or Rejected indicate workflow queue states, not verified repayment outcomes.
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: MODEL COMPARISON -->
+        <div class="section-heading-bar">
+          <div>
+            <span class="section-kicker offline">Section 2 · Saved Offline Validation</span>
+            <h2 class="section-heading-title">2. Model comparison</h2>
+            <p class="section-heading-sub" id="ccSectionSubtitle">
+              Offline comparison of four classifier families on saved validation data — does not run live predictions or change per customer.
+            </p>
+          </div>
+        </div>
+
+        <div class="card" id="classifierComparisonCard" style="margin-bottom:24px;">
+          <div id="ccContextBanner" class="source-note" style="margin-top:0;margin-bottom:16px;border-left:4px solid var(--navy);">
+            Loading offline evaluation context…
+          </div>
+
+          <div class="metric-guide-grid" aria-label="Plain-language metric guide">
+            <div class="metric-guide-item">
+              <strong>ROC-AUC (0 to 1, higher is better)</strong>
+              How well a model ranks risky borrowers above safer borrowers across all probability cutoffs.
+            </div>
+            <div class="metric-guide-item">
+              <strong>Average Precision (0 to 1, higher is better)</strong>
+              How accurately flags find true defaults across recall levels — helpful when defaults are ~8% of records.
+            </div>
+            <div class="metric-guide-item">
+              <strong>Cost-Minimizing Threshold</strong>
+              The probability cutoff that gives the lowest simulated total error cost in <code>source-dataset units</code>.
+            </div>
+          </div>
+
+          <div id="ccFamilySummaryNote" class="text-xs text-muted" style="margin-bottom:10px;"></div>
+
+          <div class="table-wrapper" style="margin-bottom:22px;">
+            <table class="compact-table" aria-label="Offline classifier comparison summary across four classifier families">
+              <thead>
+                <tr>
+                  <th>Classifier Family</th>
+                  <th>Configuration / Variant</th>
+                  <th>ROC-AUC</th>
+                  <th>Avg Precision</th>
+                  <th>Cost-Min Threshold</th>
+                  <th>Min Total Cost (source-dataset units)</th>
+                  <th>Recall</th>
+                  <th>Precision</th>
+                  <th>F1</th>
+                  <th>Accuracy</th>
+                </tr>
+              </thead>
+              <tbody id="ccSummaryTable">
+                <tr><td colspan="10" class="text-center text-muted" style="padding:16px;">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Single-Model Interactive View -->
+          <div style="padding-top:16px;border-top:1px solid var(--border);">
+            <div class="card-header" style="margin-bottom:14px;">
+              <div>
+                <div class="card-title" style="font-size:1rem;">🔍 Inspect One Model at a Time (Offline Validation Curves)</div>
+                <div class="card-subtitle">
+                  Choose one candidate configuration to inspect its Precision–Recall trade-off and simulated cost curve cleanly
+                  <span class="active-model-badge" id="ccSelectedModelPill" style="margin-left:6px;">Active: Loading…</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <label for="ccModelSelect" class="text-sm font-bold" style="color:var(--navy);">Model Configuration:</label>
+                <select class="filter-select" id="ccModelSelect" style="font-size:0.86rem;font-weight:600;border-color:var(--navy);background:var(--gold-pale);"></select>
+              </div>
+            </div>
+
+            <div style="margin-bottom:26px;">
+              <div class="card-header" style="padding:0 0 8px 0;border-bottom:1px solid var(--border);margin-bottom:10px;">
+                <div>
+                  <div class="card-title" style="font-size:0.96rem;">🎯 Precision–Recall Curve (Offline Validation — Selected Model)</div>
+                  <div class="card-subtitle">Trade-off between catching defaults (Recall) and keeping review flags accurate (Precision); hover any curve point for exact threshold metrics</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <label for="ccPrModelSelect" class="text-xs text-muted font-bold">Curve:</label>
+                  <select class="filter-select" id="ccPrModelSelect" style="font-size:0.82rem;"></select>
+                </div>
+              </div>
+              <div id="ccPrLegend" class="chart-legend"></div>
+              <div id="ccPrChartContainer" style="width:100%;min-width:0;min-height:360px;">
+                <div class="empty-state"><div class="empty-icon">🎯</div><p>Loading…</p></div>
+              </div>
+              <div id="ccPrSummaryBox" class="source-note" style="background:var(--gold-pale);color:var(--text);">
+                Loading precision–recall summary…
+              </div>
+            </div>
+
+            <div>
+              <div class="card-header" style="padding:0 0 8px 0;border-bottom:1px solid var(--border);margin-bottom:10px;">
+                <div>
+                  <div class="card-title" style="font-size:0.96rem;">📉 Threshold vs. Simulated Cost (Offline Validation — Selected Model)</div>
+                  <div class="card-subtitle" id="ccCostSubtitle">Loading primary scenario cost comparison…</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <label for="ccCostModelSelect" class="text-xs text-muted font-bold">Curve:</label>
+                  <select class="filter-select" id="ccCostModelSelect" style="font-size:0.82rem;"></select>
+                </div>
+              </div>
+              <div id="ccCostLegend" class="chart-legend"></div>
+              <div id="ccCostChartContainer" style="width:100%;min-width:0;min-height:360px;">
+                <div class="empty-state"><div class="empty-icon">📉</div><p>Loading…</p></div>
+              </div>
+              <div id="ccCostSummaryBox" class="source-note" style="background:var(--gold-pale);color:var(--text);">
+                Loading cost-threshold summary…
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: DECISION AND ASSUMPTIONS -->
+        <div class="section-heading-bar">
+          <div>
+            <span class="section-kicker offline">Section 3 · Cost Scenario &amp; Cutoffs</span>
+            <h2 class="section-heading-title">3. Decision and assumptions</h2>
+            <p class="section-heading-sub">Plain-language explanation of the selected cutoff, missed-default vs. false-alarm costs, and hypothetical scenario status.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:24px;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">⚖️ Selected Model Decision Summary &amp; Confusion Counts</div>
+              <div class="card-subtitle" id="decisionSummarySubtitle">Showing offline primary-scenario outcome counts for the selected candidate configuration</div>
+            </div>
+          </div>
+
+          <div class="decision-summary-grid" id="decisionSummaryCards">
+            <div class="decision-stat-card">
+              <div class="decision-stat-label">Selected Cutoff</div>
+              <div class="decision-stat-value" id="decThresholdVal">—</div>
+              <div class="decision-stat-note" id="decThresholdExplain">Scores at or above this cutoff are simulated as flagged/rejected.</div>
+            </div>
+            <div class="decision-stat-card">
+              <div class="decision-stat-label">Simulated Error Cost</div>
+              <div class="decision-stat-value" id="decTotalCostVal">—</div>
+              <div class="decision-stat-note" id="decCostSplitExplain">Missed-default (FN) + false-alarm (FP) cost in source-dataset units.</div>
+            </div>
+            <div class="decision-stat-card">
+              <div class="decision-stat-label">Validation Confusion Counts</div>
+              <div class="decision-stat-value" id="decConfusionVal">—</div>
+              <div class="decision-stat-note" id="decConfusionExplain">True Positives / False Positives / False Negatives / True Negatives.</div>
+            </div>
+          </div>
+
+          <div id="decisionScenarioStatusBox" class="source-note" style="margin-top:0;margin-bottom:18px;border-left:4px solid var(--navy);">
+            Loading scenario approval and assumption metadata…
+          </div>
+
+          <div class="table-wrapper">
+            <table class="cost-matrix" aria-label="Offline simulated cost matrix assumptions">
+              <thead>
+                <tr>
+                  <th>Simulated Decision \ Actual Validation Label</th>
+                  <th>No Payment Difficulties (TARGET = 0)</th>
+                  <th>Payment Difficulties (TARGET = 1)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Simulated Approve (Score &lt; Threshold)</strong></td>
+                  <td style="color:var(--success);font-weight:700;">True Negative — 0 simulated error cost</td>
+                  <td style="color:var(--danger);font-weight:700;">False Negative — Credit Exposure (AMT_CREDIT) &times; Assumed LGD (primary: 40%)</td>
+                </tr>
+                <tr>
+                  <td><strong>Simulated Reject (Score &ge; Threshold)</strong></td>
+                  <td style="color:var(--warning);font-weight:700;">False Positive — Credit Exposure (AMT_CREDIT) &times; Assumed Profit Margin (primary: 5%)</td>
+                  <td style="color:var(--success);font-weight:700;">True Positive — 0 simulated error cost</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="source-note">
+            <strong>Live App vs. Offline Simulation:</strong> The offline matrix above models a binary approve/reject decision using
+            hypothetical, non-stakeholder-approved assumptions in <code>source-dataset units</code>. The live application only produces a
+            risk score and human-review flag at its fixed live threshold and records no realized default cost at prediction time.
+          </div>
+        </div>
+
+        <!-- EXPANDABLE 1: DETAILED DIAGNOSTICS -->
+        <details class="spa-details" id="detailedDiagnosticsSection">
+          <summary>🔬 Detailed diagnostics (20% held-out split, subgroup metrics, all 9 scenarios, and additional benchmark curves)</summary>
+          <div class="spa-details-body">
+
+            <!-- Held-Out Evaluation -->
+            <div class="card" id="holdoutEvaluationCard">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🧪 Held-out evaluation (Independent 20% split)</div>
+                  <div class="card-subtitle" id="hoSectionSubtitle">Loading independent 20% held-out evaluation…</div>
+                </div>
+              </div>
+              <div id="hoContextBanner" class="source-note" style="margin-top:0;margin-bottom:14px;border-left:4px solid var(--navy);">
+                Loading held-out evaluation context…
+              </div>
+              <div id="hoFamilySummaryNote" class="text-xs text-muted" style="margin-bottom:10px;"></div>
+              <div class="table-wrapper" style="margin-bottom:20px;">
+                <table class="compact-table" aria-label="Independent held-out overall metrics across offline classifier configurations">
+                  <thead>
+                    <tr>
+                      <th>Classifier Family</th>
+                      <th>Configuration / Variant</th>
+                      <th>Validation-Selected Threshold</th>
+                      <th>ROC-AUC</th>
+                      <th>Avg Precision</th>
+                      <th>Held-Out Recall</th>
+                      <th>Held-Out Precision</th>
+                      <th>F1-score</th>
+                      <th>Accuracy</th>
+                      <th>Confusion Counts (TP / FP / FN / TN)</th>
+                      <th>Primary Total Cost (source-dataset units)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="hoSummaryTable">
+                    <tr><td colspan="11" class="text-center text-muted" style="padding:16px;">Loading…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <div class="card-header" style="padding:0 0 10px 0;border-bottom:1px solid var(--border);margin-bottom:12px;">
+                  <div>
+                    <div class="card-title" style="font-size:0.95rem;">🧩 Held-out subgroup metrics (CODE_GENDER, exploratory)</div>
+                    <div class="card-subtitle">Exploratory subgroup diagnostics on held-out rows — not an independent fairness certification</div>
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <label for="hoSubgroupModelSelect" class="text-xs text-muted">Configuration:</label>
+                    <select class="filter-select" id="hoSubgroupModelSelect" style="font-size:0.78rem;"></select>
+                  </div>
+                </div>
+                <div class="table-wrapper" style="max-height:420px;overflow-y:auto;">
+                  <table class="compact-table" aria-label="Held-out CODE_GENDER subgroup metrics across offline configurations">
+                    <thead>
+                      <tr>
+                        <th>Classifier Family</th>
+                        <th>Configuration &amp; Validation Threshold</th>
+                        <th>CODE_GENDER Group</th>
+                        <th>Support Status</th>
+                        <th>Pos. Outcome Rate</th>
+                        <th>Pos. Prediction Rate</th>
+                        <th>Recall (TPR)</th>
+                        <th>False Negative Rate</th>
+                        <th>False Positive Rate</th>
+                        <th>Precision</th>
+                        <th>Confusion Counts (TP / FP / FN / TN)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="hoSubgroupTable">
+                      <tr><td colspan="11" class="text-center text-muted" style="padding:16px;">Loading…</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subgroup Diagnostics -->
+            <div class="card" id="subgroupDiagnosticsCard">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🧩 Offline subgroup diagnostics (Validation split)</div>
+                  <div class="card-subtitle" id="sgSectionSubtitle">Loading exploratory subgroup diagnostics by CODE_GENDER…</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <label for="sgModelSelect" class="text-xs text-muted">Configuration:</label>
+                  <select class="filter-select" id="sgModelSelect" style="font-size:0.78rem;"></select>
+                </div>
+              </div>
+              <div id="sgContextBanner" class="source-note" style="margin-top:0;margin-bottom:14px;border-left:4px solid var(--navy);">
+                Loading exploratory subgroup diagnostic context…
+              </div>
+              <div class="table-wrapper" style="max-height:420px;overflow-y:auto;">
+                <table class="compact-table" aria-label="Offline exploratory subgroup diagnostics by CODE_GENDER">
+                  <thead>
+                    <tr>
+                      <th>Classifier Family</th>
+                      <th>Configuration &amp; Operating Threshold</th>
+                      <th>CODE_GENDER Group</th>
+                      <th>Support Status</th>
+                      <th>Pos. Outcome Rate</th>
+                      <th>Pos. Prediction Rate</th>
+                      <th>Recall (TPR)</th>
+                      <th>False Negative Rate</th>
+                      <th>False Positive Rate</th>
+                      <th>Precision</th>
+                      <th>Confusion Counts (TP / FP / FN / TN)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sgMetricsTable">
+                    <tr><td colspan="11" class="text-center text-muted" style="padding:16px;">Loading…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div id="sgLimitationsBox" class="source-note" style="margin-top:12px;">
+                Loading methodological notes and suppression rules…
+              </div>
+            </div>
+
+            <!-- All 9 Sensitivity Scenarios -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">📊 All Saved Sensitivity Scenarios (Classifier Comparison)</div>
+                  <div class="card-subtitle">Nine hypothetical LGD / profit-margin assumptions across all configurations (source-dataset units)</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <label for="ccScenarioSelect" class="text-xs text-muted">Scenario Filter:</label>
+                  <select class="filter-select" id="ccScenarioSelect" style="font-size:0.78rem;"></select>
+                </div>
+              </div>
+              <div class="table-wrapper" style="max-height:360px;overflow-y:auto;">
+                <table class="compact-table" aria-label="Offline classifier comparison across saved cost scenarios">
+                  <thead>
+                    <tr>
+                      <th>Scenario (Hypothetical)</th>
+                      <th>Classifier Family</th>
+                      <th>Configuration</th>
+                      <th>Min-Cost Threshold</th>
+                      <th>Simulated Total Cost (source-dataset units)</th>
+                      <th>Simulated FN Cost</th>
+                      <th>Simulated FP Cost</th>
+                      <th>Validation Recall</th>
+                      <th>Validation Precision</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ccAllScenariosTable">
+                    <tr><td colspan="9" class="text-center text-muted" style="padding:16px;">Loading…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Phase-3 Exposure Notebook Curves (XGBoost / LightGBM / CatBoost) -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">📉 Additional Notebook Exposure Benchmark (XGBoost / LightGBM / CatBoost)</div>
+                  <div class="card-subtitle" id="thresholdPrimarySubtitle">Loading primary scenario assumptions…</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <label for="modelSelect" class="text-xs text-muted">Candidate Model:</label>
+                  <select class="filter-select" id="modelSelect" style="font-size:0.78rem;"></select>
+                </div>
+              </div>
+              <div id="thresholdChartLegend" class="chart-legend"></div>
+              <div id="thresholdChartContainer" style="width:100%;min-width:0;min-height:300px;">
+                <div class="empty-state"><div class="empty-icon">📉</div><p>Loading…</p></div>
+              </div>
+              <div id="thresholdSummaryBox" class="source-note" style="background:var(--gold-pale);color:var(--text);">Loading model minima…</div>
+              <div class="table-wrapper" style="margin-top:14px;">
+                <table class="compact-table" aria-label="Offline candidate model minimum simulated costs at primary scenario">
+                  <thead>
+                    <tr>
+                      <th>Candidate Model (Offline CSV)</th>
+                      <th>Model-Specific Min Threshold</th>
+                      <th>Min Simulated Total Cost (source-dataset units)</th>
+                      <th>Simulated FN Cost</th>
+                      <th>Simulated FP Cost</th>
+                      <th>Validation Recall</th>
+                      <th>Validation Precision</th>
+                    </tr>
+                  </thead>
+                  <tbody id="thresholdMinTable">
+                    <tr><td colspan="7" class="text-center text-muted" style="padding:16px;">Loading…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border);">
+                <div class="card-header" style="margin-bottom:10px;">
+                  <div>
+                    <div class="card-title" style="font-size:0.95rem;">📊 Scenario Sensitivity Across Notebook Candidates</div>
+                    <div class="card-subtitle">Nine hypothetical LGD / profit-margin scenarios (source-dataset units)</div>
+                  </div>
+                </div>
+                <div id="scenarioChartLegend" class="chart-legend"></div>
+                <div id="scenarioChartContainer" style="width:100%;min-width:0;min-height:300px;">
+                  <div class="empty-state"><div class="empty-icon">📊</div><p>Loading…</p></div>
+                </div>
+                <div class="table-wrapper" style="margin-top:14px;max-height:300px;overflow-y:auto;">
+                  <table class="compact-table" aria-label="Offline scenario comparison by Scenario and Model">
+                    <thead>
+                      <tr>
+                        <th>Scenario (Hypothetical)</th>
+                        <th>Candidate Model</th>
+                        <th>Min-Cost Threshold</th>
+                        <th>Simulated Total Cost (source-dataset units)</th>
+                        <th>Simulated FN Cost</th>
+                        <th>Simulated FP Cost</th>
+                      </tr>
+                    </thead>
+                    <tbody id="scenarioTable">
+                      <tr><td colspan="6" class="text-center text-muted" style="padding:16px;">Loading…</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border);">
+                <div class="card-header" style="margin-bottom:10px;">
+                  <div>
+                    <div class="card-title" style="font-size:0.95rem;">🎯 Sampled Precision–Recall Curves (Notebook Candidates)</div>
+                    <div class="card-subtitle">Sampled validation curves from saved threshold rows (0.01 to 0.99)</div>
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <label for="prModelSelect" class="text-xs text-muted">Candidate Model:</label>
+                    <select class="filter-select" id="prModelSelect" style="font-size:0.78rem;"></select>
+                  </div>
+                </div>
+                <div id="prChartLegend" class="chart-legend"></div>
+                <div id="prChartContainer" style="width:100%;min-width:0;min-height:300px;">
+                  <div class="empty-state"><div class="empty-icon">🎯</div><p>Loading…</p></div>
+                </div>
+                <div id="prSummaryBox" class="source-note" style="background:var(--gold-pale);color:var(--text);">Loading sampled precision–recall summary…</div>
+                <div class="table-wrapper" style="margin-top:14px;max-height:300px;overflow-y:auto;">
+                  <table class="compact-table" aria-label="Sampled offline validation precision-recall points grouped by model">
+                    <thead>
+                      <tr>
+                        <th>Candidate Model (Offline CSV)</th>
+                        <th>Sampled Threshold</th>
+                        <th>Validation Recall (0.0–1.0)</th>
+                        <th>Validation Precision (0.0–1.0)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="prTable">
+                      <tr><td colspan="4" class="text-center text-muted" style="padding:16px;">Loading…</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </details>
+
+        <!-- EXPANDABLE 2: METHODOLOGY AND LIMITATIONS -->
+        <details class="spa-details" id="methodologyLimitationsSection">
+          <summary>📐 Methodology and limitations (Cost assumptions, glossary, and caveats)</summary>
+          <div class="spa-details-body">
+            <div class="card" id="costAssumptionsCard">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">📐 Cost assumptions &amp; dataset scope</div>
+                  <div class="card-subtitle">Read-only assumptions, units, formula, and dataset scope behind the saved cost-analysis results</div>
+                </div>
+              </div>
+              <div id="costAssumptionsContent" class="source-note" style="margin-top:0;">
+                Loading cost assumptions…
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">📖 Quick Glossary &amp; Key Caveats</div>
+                  <div class="card-subtitle">Concise definitions for evaluator questions</div>
+                </div>
+              </div>
+              <div class="glossary-grid">
+                <div class="glossary-item">
+                  <strong>Live Risk Score vs. Offline Benchmark:</strong>
+                  Live predictions come from the frozen LightGBM pipeline at its fixed API threshold. Section 2 &amp; 3 benchmarks compare candidate models on saved <code>application_train.csv</code> splits.
+                </div>
+                <div class="glossary-item">
+                  <strong>ROC-AUC &amp; Average Precision:</strong>
+                  ROC-AUC evaluates ranking across all thresholds; Average Precision focuses on precision-recall performance on the minority default class.
+                </div>
+                <div class="glossary-item">
+                  <strong>False Negative (FN) vs. False Positive (FP):</strong>
+                  FN misses a true default (cost = exposure &times; LGD); FP flags a safe borrower (cost = exposure &times; profit margin).
+                </div>
+                <div class="glossary-item">
+                  <strong>Source-Dataset Units &amp; Approvals:</strong>
+                  Simulated costs use raw <code>AMT_CREDIT</code> units from <code>application_train.csv</code> (denomination unestablished) under hypothetical, non-stakeholder-approved assumptions.
+                </div>
+                <div class="glossary-item">
+                  <strong>Held-Out Split vs. Validation Split:</strong>
+                  Candidate thresholds were picked on validation rows; held-out metrics check generalization on a separate 20% split not used during fitting or threshold selection.
+                </div>
+                <div class="glossary-item">
+                  <strong>Small-Group Suppression:</strong>
+                  Any subgroup with fewer than 100 cases has its exact counts and metrics suppressed rather than estimating unstable statistics.
+                </div>
+              </div>
+            </div>
+
+            <div class="card" id="responsibleUseImpactCard" style="margin-top:16px;">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🛡️ Responsible use, social impact &amp; sustainability</div>
+                  <div class="card-subtitle">What this prototype can support, what it cannot establish, and what must be reviewed before real use</div>
+                </div>
+              </div>
+              <div class="glossary-grid">
+                <div class="glossary-item">
+                  <strong>Human decision and safety:</strong>
+                  This academic prototype produces a risk score and review flag only. It does not approve, reject, or change an application’s workflow status. A qualified person must make any real lending decision.
+                </div>
+                <div class="glossary-item">
+                  <strong>Population and evidence limits:</strong>
+                  Offline candidate results use the Home Credit dataset and may not represent an NBFC’s customers. The live portfolio contains workflow records and predictions, not verified repayment outcomes. External validation is needed before considering real use.
+                </div>
+                <div class="glossary-item">
+                  <strong>Fairness and inclusion:</strong>
+                  The gender subgroup results are exploratory diagnostics for offline candidate models, not a fairness certification or individual explanation. Small groups are suppressed; representative data and qualified review are still required.
+                </div>
+                <div class="glossary-item">
+                  <strong>Privacy and legal review:</strong>
+                  Use synthetic records for classroom demonstrations. Before any real customer data or lending use, the responsible organization must complete its privacy, security, retention, accessibility, and applicable legal reviews. This prototype does not certify compliance.
+                </div>
+                <div class="glossary-item">
+                  <strong>Economic assumptions:</strong>
+                  The cost scenarios are hypothetical and not stakeholder-approved. They demonstrate how assumptions affect thresholds; they are not an approved NBFC business case or realized savings estimate.
+                </div>
+                <div class="glossary-item">
+                  <strong>Environmental impact:</strong>
+                  Energy, compute, storage, and emissions have not been measured for this local prototype. No sustainability benefit or environmental impact claim is made; a deployed service would need a measured baseline and monitoring plan.
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </section>
+
+      <!-- ABOUT / SERVICES / DATA SCOPE -->
+      <section id="view-about" class="spa-view hidden" data-route="about">
+        <div class="about-intro-card card">
+          <div class="about-intro-mark" aria-hidden="true">FW</div>
+          <div>
+            <div class="card-title">FINWELL Credit Risk Workspace</div>
+            <p class="about-lead">A classroom decision-support prototype for organizing applications, reviewing model risk scores, and understanding credit-risk evaluation results.</p>
+            <p class="about-disclaimer"><strong>Academic demonstration only.</strong> FINWELL does not make or recommend final lending decisions.</p>
+          </div>
+        </div>
+
+        <div class="about-section-heading">
+          <h2>Workspace features</h2>
+          <p>Use the links below to move directly to each part of the application.</p>
+        </div>
+        <div class="about-feature-grid">
+          <a href="#/applications" data-route="applications" class="about-feature-card">
+            <span class="about-feature-icon">▤</span><strong>Applications</strong>
+            <span>Search by Customer ID, review application details, and track workflow status.</span>
+          </a>
+          <a href="#/predict" data-route="predict" class="about-feature-card">
+            <span class="about-feature-icon">◉</span><strong>Risk screening</strong>
+            <span>Generate a model risk score and an advisory review flag.</span>
+          </a>
+          <a href="#/analytics" data-route="analytics" class="about-feature-card">
+            <span class="about-feature-icon">⌁</span><strong>Analytics</strong>
+            <span>Explore live workflow summaries separately from offline model evaluation.</span>
+          </a>
+        </div>
+
+        <div class="card about-scope-card" id="privacyScope">
+          <div class="card-header">
+            <div><div class="card-title">Data scope, privacy &amp; responsible use</div>
+              <div class="card-subtitle">Project information, not a formal privacy policy or compliance certification</div></div>
+          </div>
+          <ul class="about-scope-list">
+            <li>Use synthetic data for classroom demonstrations. Do not enter real customer personal or financial information into this academic prototype.</li>
+            <li>The included Home Credit dataset and offline evaluation results may not represent an NBFC’s customers. Live operational records do not establish actual repayments or defaults.</li>
+            <li>Predictions are advisory signals only. A qualified human must review any real-world decision; the model does not approve or reject applications.</li>
+            <li>Before real customer use, the responsible organization must arrange appropriate privacy, security, accessibility, fairness, legal, and data-retention reviews. This prototype has not been certified for those uses.</li>
+          </ul>
+        </div>
+
+        <div class="card about-contact-card">
+          <div class="card-title">Contact &amp; project support</div>
+          <p>This classroom build has no configured public support email or service desk. For project questions, contact the student’s project supervisor or the local system administrator.</p>
+        </div>
+      </section>
+
+    </div><!-- /page-body -->
+
+    <footer class="app-footer">
+      <span>© <span id="footerYear"></span> FINWELL · Academic demonstration</span>
+      <nav aria-label="Footer links">
+        <a href="#/about" data-route="about">About</a>
+        <a href="#/about?section=privacyScope" data-route="about">Data &amp; privacy information</a>
+        <span>Project support: supervisor or local administrator</span>
+      </nav>
+    </footer>
+  </main>
+</div>
+
+<!-- Applications Add/Edit Modal -->
+<div class="modal-overlay" id="appModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">New Application</h2>
+      <button type="button" class="modal-close" id="closeModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="modalAlert" class="alert alert-error hidden"><span>⚠️</span><span id="modalAlertMsg"></span></div>
+      <form id="appForm">
+        <input type="hidden" id="editId"/>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="f_customer_ref">Customer Reference <span class="required">*</span></label>
+            <input type="text" id="f_customer_ref" class="form-control" placeholder="e.g. CUST-2024-001" maxlength="50" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f_status">Status</label>
+            <select id="f_status" class="form-control">
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="review">Under Review</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group hidden" id="statusReasonGroup">
+          <label class="form-label" for="f_status_reason">Reason for Status Change <span class="required">*</span></label>
+          <select id="f_status_reason" class="form-control">
+            <option value="">— Select reason —</option>
+            <option value="manual_review">Manual review</option>
+            <option value="additional_information">Additional information received</option>
+            <option value="data_correction">Data correction</option>
+            <option value="policy_exception">Policy exception</option>
+            <option value="other">Other</option>
+          </select>
+          <div class="form-hint">Required whenever changing an application's status (recorded in the audit log).</div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="f_amt_credit">Credit Amount (₹)</label>
+            <input type="number" id="f_amt_credit" class="form-control" placeholder="e.g. 500000" step="any" min="0.01"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f_amt_annuity">Annual Annuity (₹)</label>
+            <input type="number" id="f_amt_annuity" class="form-control" placeholder="e.g. 24000" step="any" min="0.01"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="f_amt_income_total">Total Income (₹)</label>
+            <input type="number" id="f_amt_income_total" class="form-control" placeholder="e.g. 300000" step="any" min="0.01"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f_cnt_fam_members">Family Members</label>
+            <input type="number" id="f_cnt_fam_members" class="form-control" placeholder="e.g. 3" step="1" min="1" max="20"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="f_days_birth">Age (years)</label>
+            <input type="number" id="f_days_birth" class="form-control" placeholder="e.g. 33" min="0.1" step="0.1"/>
+            <div class="form-hint">Converted to the model's day value using 365.25 days per year.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f_days_employed">Years Employed</label>
+            <input type="number" id="f_days_employed" class="form-control" placeholder="e.g. 5.5" min="0" step="0.1"/>
+            <label class="form-check-label" style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+              <input type="checkbox" id="f_not_employed"/> Not currently employed or years unavailable
+            </label>
+            <div class="form-hint">Converted to the model's day value. Unavailable employment is handled as missing.</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="f_days_id_publish">Years Since ID Information Was Updated</label>
+            <input type="number" id="f_days_id_publish" class="form-control" placeholder="e.g. 4.2" min="0" step="0.1"/>
+            <div class="form-hint">Converted to the model's day value using 365.25 days per year.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f_region_rating">Region Rating (1–3)</label>
+            <select id="f_region_rating" class="form-control">
+              <option value="">— Select —</option>
+              <option value="1">1 — Best</option>
+              <option value="2">2 — Average</option>
+              <option value="3">3 — Worst</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="f_ext_source_2">External Source 2</label>
+            <input type="number" id="f_ext_source_2" class="form-control" placeholder="0.0 – 1.0" step="any" min="0" max="1"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f_ext_source_3">External Source 3</label>
+            <input type="number" id="f_ext_source_3" class="form-control" placeholder="0.0 – 1.0" step="any" min="0" max="1"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="f_code_gender">Gender</label>
+            <select id="f_code_gender" class="form-control">
+              <option value="">— Select —</option>
+              <option value="M">Male</option>
+              <option value="F">Female</option>
+              <option value="XNA">Not specified (XNA)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f_education_type">Education Type</label>
+            <select id="f_education_type" class="form-control">
+              <option value="">— Select —</option>
+              <option value="Higher education">Higher Education</option>
+              <option value="Secondary / secondary special">Secondary</option>
+              <option value="Incomplete higher">Incomplete Higher</option>
+              <option value="Lower secondary">Lower Secondary</option>
+              <option value="Academic degree">Academic Degree</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="cancelModal">Cancel</button>
+      <button type="button" class="btn btn-primary" id="saveAppBtn">💾 Save Application</button>
+    </div>
+  </div>
+</div>
+
+<!-- Applications Confirm Delete Modal -->
+<div class="confirm-overlay" id="appConfirmOverlay">
+  <div class="confirm-box">
+    <h3>🗑️ Delete Application?</h3>
+    <p id="appConfirmMsg">This action will soft-delete the application and all linked predictions will be archived.</p>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-secondary" id="appConfirmCancel">Cancel</button>
+      <button type="button" class="btn btn-danger" id="appConfirmOk">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js?v=single-advisor-1"></script>
+<script src="js/dashboard.js?v=palette-indigo-1"></script>
+<script src="js/applications.js"></script>
+<script src="js/predict.js"></script>
+<script src="js/analytics.js?v=palette-indigo-1"></script>
+<script src="js/spa.js?v=single-advisor-1"></script>
+</body>
+</html>

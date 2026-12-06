@@ -1,0 +1,157 @@
+{
+  "purpose": "Exploratory offline subgroup diagnostics by CODE_GENDER on validation split",
+  "diagnostic_classification": "Exploratory offline diagnostic only; NOT an independent fairness certification. Does not label any model fair or unfair, sets no pass/fail rule, does not recommend individual decisions, and does not alter the frozen live model (credit_default_model.pkl, threshold 0.11).",
+  "generated_at_utc": "2026-12-04T17:30:14.243444+00:00",
+  "environment": {
+    "python_version": "3.13.9",
+    "pandas_version": "2.3.3",
+    "numpy_version": "2.3.5",
+    "scikit_learn_version": "1.6.1"
+  },
+  "dataset": {
+    "source_file": "application_train.csv",
+    "total_rows": 307511,
+    "held_aside_rows_discarded": 61503,
+    "train_rows": 199881,
+    "train_positive_count": 16136,
+    "train_negative_count": 183745,
+    "train_positive_rate": 0.080728,
+    "validation_rows": 46127,
+    "validation_positive_count": 3724,
+    "validation_negative_count": 42403,
+    "validation_positive_rate": 0.080734,
+    "positive_class_definition": "TARGET == 1 (payment difficulties)",
+    "negative_class_definition": "TARGET == 0 (no payment difficulties)",
+    "random_seed": 42,
+    "split_procedure": "Stratified 80/20 split (random_state=42) discarding 20% held-aside rows, followed by stratified 18.75% validation split on remaining rows (65% train / 15% val / 20% discarded)."
+  },
+  "subgroup": {
+    "field": "CODE_GENDER",
+    "minimum_group_support": 100,
+    "categories_observed": [
+      "F",
+      "M",
+      "XNA"
+    ],
+    "reported_groups": {
+      "F": {
+        "validation_cases": 30283,
+        "positive_outcomes": 2114,
+        "negative_outcomes": 28169,
+        "positive_rate": 0.069808,
+        "suppressed": false
+      },
+      "M": {
+        "validation_cases": 15843,
+        "positive_outcomes": 1610,
+        "negative_outcomes": 14233,
+        "positive_rate": 0.101622,
+        "suppressed": false
+      }
+    },
+    "suppressed_groups": [
+      {
+        "group": "XNA",
+        "validation_cases": 1,
+        "suppressed": true,
+        "reason": "Fewer than 100 validation cases"
+      }
+    ],
+    "suppression_policy": "Any subgroup with fewer than 100 validation cases has its outcome counts, confusion counts, and error/precision metrics suppressed to avoid small-group disclosure."
+  },
+  "primary_cost_scenario": {
+    "scenario": "LGD 40% / Profit 5%",
+    "hypothetical": true,
+    "stakeholder_approved": false,
+    "threshold_selection_note": "Each model's threshold is its saved cost-minimizing threshold selected on this same 46,127-row validation split under LGD 40% / Profit 5%."
+  },
+  "thresholds_by_model": {
+    "Logistic Regression": 0.12,
+    "SVM - LinearSVC (Sigmoid Calibrated)": 0.11,
+    "Decision Tree": 0.11,
+    "Random Forest - balanced_subsample": 0.52,
+    "Random Forest - no class weighting": 0.11
+  },
+  "candidates": [
+    {
+      "classifier": "Logistic Regression",
+      "model": "Logistic Regression",
+      "variant": "L2 regularized (solver=lbfgs, C=1.0, max_iter=1000, class_weight=None)",
+      "scoring_method": "predict_proba (logistic sigmoid)",
+      "calibration": "Native logistic regression probabilities (no post-hoc calibration)",
+      "hyperparameters": {
+        "penalty": "l2",
+        "C": 1.0,
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "class_weight": null,
+        "random_state": 42
+      }
+    },
+    {
+      "classifier": "SVM",
+      "model": "SVM - LinearSVC (Sigmoid Calibrated)",
+      "variant": "LinearSVC (C=1.0, max_iter=5000) with 3-fold stratified sigmoid calibration on train split",
+      "scoring_method": "LinearSVC decision_function calibrated via CalibratedClassifierCV(method='sigmoid', cv=3)",
+      "calibration": "3-fold StratifiedKFold Platt/sigmoid scaling fitted strictly on X_train, y_train",
+      "hyperparameters": {
+        "base_estimator": "LinearSVC",
+        "C": 1.0,
+        "max_iter": 5000,
+        "calibration_method": "sigmoid",
+        "calibration_cv": "StratifiedKFold(n_splits=3, shuffle=True, random_state=42)",
+        "random_state": 42
+      }
+    },
+    {
+      "classifier": "Decision Tree",
+      "model": "Decision Tree",
+      "variant": "CART Gini (max_depth=12, min_samples_leaf=50, class_weight=None)",
+      "scoring_method": "predict_proba (leaf class proportions)",
+      "calibration": "None (raw leaf proportions)",
+      "hyperparameters": {
+        "criterion": "gini",
+        "max_depth": 12,
+        "min_samples_leaf": 50,
+        "class_weight": null,
+        "random_state": 42
+      }
+    },
+    {
+      "classifier": "Random Forest",
+      "model": "Random Forest - balanced_subsample",
+      "variant": "200 trees, max_depth=12, min_samples_leaf=50, class_weight='balanced_subsample' (matches notebook)",
+      "scoring_method": "predict_proba (mean tree class proportions)",
+      "calibration": "None (class_weight='balanced_subsample' shifts score scale upward)",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 50,
+        "class_weight": "balanced_subsample",
+        "n_jobs": -1,
+        "random_state": 42
+      }
+    },
+    {
+      "classifier": "Random Forest",
+      "model": "Random Forest - no class weighting",
+      "variant": "200 trees, max_depth=12, min_samples_leaf=50, class_weight=None (matches notebook)",
+      "scoring_method": "predict_proba (mean tree class proportions)",
+      "calibration": "None (unweighted ensemble probabilities)",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 50,
+        "class_weight": null,
+        "n_jobs": -1,
+        "random_state": 42
+      }
+    }
+  ],
+  "limitations": [
+    "Operating thresholds were selected on the same 46,127-row validation split used for these subgroup metrics.",
+    "Validation rows were reused across earlier notebook experiments; held-aside rows remain excluded.",
+    "Categories with fewer than 100 validation cases (XNA: 1 case) are suppressed.",
+    "Aggregate diagnostics only; does not evaluate individual records or causal fairness."
+  ]
+}
