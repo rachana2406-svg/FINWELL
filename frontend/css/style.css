@@ -1169,6 +1169,8 @@ tbody tr:last-child { border-bottom: none; }
 .chart-wrap svg line[stroke="#E3E6F0"] { stroke: var(--chart-grid) !important; }
 .chart-wrap svg rect[fill="#FFFFFF"] { fill: var(--card-bg) !important; }
 
+.applications-table th:last-child { text-align: center; }
+.applications-table td:last-child .application-actions { justify-content: center; }
 .application-actions { display: flex; flex-wrap: wrap; gap: 6px; min-width: 220px; }
 .application-actions .btn { min-width: 48px; padding: 6px 8px; font-size: 0.72rem; white-space: nowrap; }
 .search-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
